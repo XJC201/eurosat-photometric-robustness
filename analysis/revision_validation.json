@@ -1,8 +1,0 @@
-{
-  "saved_conditions_recomputed": 9,
-  "accuracy_and_macro_f1_match": true,
-  "subset_ids_unique_and_disjoint": true,
-  "validation_labels_balanced": true,
-  "weights_sha256_matches": true,
-  "test_images_loaded": false
-}

@@ -43,7 +43,7 @@ scripts/                    Python data, training, evaluation and analysis pipel
   project_config.py         fixed protocol, revisions and references
   prepare_preliminary.py    data audit and RGB logistic-regression reference
   download_resnet_weights.py verified pretrained-weight download
-  resnet_pilot.py           proposal-stage CNN pilot
+  make_transformation_figure.py  Fig. 1 training-image examples
   protocol_utils.py         conditions, augmentation factors, hashing, clipping
   experiment_common.py     device selection, Dataset, models and prediction
   train.py                  one training regime and seed
@@ -136,11 +136,9 @@ Training selects CUDA, Apple MPS, or CPU (`--device` overrides). Use the same de
 - Synthetic coefficient extrapolation does not establish atmospheric or geographic robustness.
 - Combined augmentation does not isolate the effect of either operation individually.
 
-## Legacy material and repository scope
+## Repository scope
 
-`README_CN.txt`, `REPRODUCE.txt`, and `EXPERIMENT_CN.md` are retained as historical supporting notes; this README is the final-project entry point. Proposal generators are not required for final analysis. `scripts/build_revised_documents.py` requires `PROPOSAL_FONT_ROOT` and optionally `PROPOSAL_CJK_FONT` to regenerate proposal PDFs.
-
-Raw data, weights/checkpoints, temporary builds, proposal exports, prior deliverables, handoff drafts, and local launchers are ignored and remain on disk. Both formal prediction archives are below 50 MiB and are retained for offline analysis.
+This README is the final-project entry point. The repository contains the code, saved results, and report needed for the final project. Raw data, weights/checkpoints, temporary builds, and proposal-stage materials are not included; data and weights are downloaded by the scripts above. Both formal prediction archives are below 50 MiB and are retained for offline analysis.
 
 ## Use of generative AI
 

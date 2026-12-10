@@ -1,7 +1,7 @@
 """PyTorch pieces shared by train.py and evaluate.py.
 
-Reuses the architecture and pretrained-weight loading from resnet_pilot.py so
-the final experiment uses exactly the model the pilot validated.
+Uses the same ResNet-18 architecture and pretrained-weight loading as the
+proposal-stage pilot, so the final experiment uses the model the pilot validated.
 """
 import io
 import json
