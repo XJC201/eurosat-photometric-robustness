@@ -1,0 +1,67 @@
+{
+  "device": "CPU",
+  "cpu_model": "arm",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpu_count": 10,
+  "torch_version": "2.15.0",
+  "threads": 4,
+  "mps_available": false,
+  "model": "timm/resnet18.tv_in1k",
+  "model_revision": "bbd144b3e5565108aad885f145491d11bc6ce807",
+  "weights_sha256": "19b09237bf0e4694f5807b91b082bd026d9c932ae21174b39583b6aaf2c80901",
+  "strict_pretrained_load": true,
+  "n_train": 2000,
+  "n_validation": 1000,
+  "subset_seed_train": 507,
+  "subset_seed_validation": 508,
+  "train_per_class": 200,
+  "validation_per_class": 100,
+  "test_images_loaded": false,
+  "batch_size": 32,
+  "input_size": [
+    224,
+    224
+  ],
+  "benchmark": [
+    {
+      "regime": "partial",
+      "steps": 3,
+      "batch_size": 32,
+      "mean_step_seconds": 0.586137777660042,
+      "peak_process_rss_gib": 1.4289093017578125,
+      "trainable_parameters": 8398858
+    },
+    {
+      "regime": "full",
+      "steps": 3,
+      "batch_size": 32,
+      "mean_step_seconds": 1.0933296666868653,
+      "peak_process_rss_gib": 1.7363739013671875,
+      "trainable_parameters": 11181642
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_seconds": 70.14560054207686,
+      "validation_seconds": 14.676159915979952,
+      "peak_process_rss_gib": 2.1461334228515625,
+      "train_loss": 0.6737787303924561,
+      "accuracy": 0.938,
+      "macro_f1": 0.9378761807616028
+    },
+    {
+      "epoch": 2,
+      "train_seconds": 71.16873891605064,
+      "validation_seconds": 14.924570499919355,
+      "peak_process_rss_gib": 2.2459716796875,
+      "train_loss": 0.13299428766965865,
+      "accuracy": 0.94,
+      "macro_f1": 0.9397191734627365
+    }
+  ],
+  "pilot_conditions": [],
+  "regime": "full",
+  "selected_epoch": 2
+}

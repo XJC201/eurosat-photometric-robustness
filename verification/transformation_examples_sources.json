@@ -1,0 +1,25 @@
+{
+  "asset": "assets/transformation_examples.png",
+  "selection_script": "scripts/prepare_preliminary.py",
+  "selection": "frames[train][label==label].iloc[0], labels 1 and 8",
+  "examples": [
+    {
+      "class": "Forest",
+      "label": 1,
+      "image_id": "Forest_2786",
+      "split": "train",
+      "encoded_image_sha256": "43ea0053450e05b06270c97885a7b80022ba6bfb9763b32d9c1a211ad5ce7fba",
+      "matches_first_training_row_for_label": true,
+      "in_saved_test_ids": false
+    },
+    {
+      "class": "River",
+      "label": 8,
+      "image_id": "River_1535",
+      "split": "train",
+      "encoded_image_sha256": "6849a2e50e315c3a988acf7a521e4d97336af22e8970b1e4739519dfe70a314b",
+      "matches_first_training_row_for_label": true,
+      "in_saved_test_ids": false
+    }
+  ]
+}

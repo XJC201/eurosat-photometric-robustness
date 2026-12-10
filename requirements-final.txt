@@ -1,0 +1,2 @@
+-r requirements-cnn-pilot.txt
+seaborn>=0.13

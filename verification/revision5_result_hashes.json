@@ -1,0 +1,92 @@
+{
+  "revision": 5,
+  "scope": "all CSV and all results_summary.json recursively under analysis/final",
+  "file_count": 21,
+  "all_identical": true,
+  "files": {
+    "analysis/final/clipping_test.csv": {
+      "before_sha256": "3c2bf075864f535b3a5594bf65ba015800df339187b2d0115c243591ecd862dd",
+      "after_sha256": "3c2bf075864f535b3a5594bf65ba015800df339187b2d0115c243591ecd862dd"
+    },
+    "analysis/final/smoke_clipping_validation.csv": {
+      "before_sha256": "ac74a8001db42a972cecf8ec24b4756f24bc895d43a5221306fbb93f9f01a4ac",
+      "after_sha256": "ac74a8001db42a972cecf8ec24b4756f24bc895d43a5221306fbb93f9f01a4ac"
+    },
+    "analysis/final/clipping_validation.csv": {
+      "before_sha256": "f3066304c98c55a87741958c9958d71f7db17f4975b0e28df53fff60f33a75a9",
+      "after_sha256": "f3066304c98c55a87741958c9958d71f7db17f4975b0e28df53fff60f33a75a9"
+    },
+    "analysis/final/smoke_validation/recall_change.csv": {
+      "before_sha256": "b5691e881842ce6ac7ad55d81da682ecfa4df122132526e1127bcb9393a2888e",
+      "after_sha256": "b5691e881842ce6ac7ad55d81da682ecfa4df122132526e1127bcb9393a2888e"
+    },
+    "analysis/final/smoke_validation/per_class_recall.csv": {
+      "before_sha256": "b8a409197ad2210db98f6b39182febb1f7af1713533ae15b209f515a28493b7a",
+      "after_sha256": "b8a409197ad2210db98f6b39182febb1f7af1713533ae15b209f515a28493b7a"
+    },
+    "analysis/final/smoke_validation/headline.csv": {
+      "before_sha256": "7277b39d7663e9a79c0b90bd8a2ed8050d0e7efe15c502d21007869dfd89eca7",
+      "after_sha256": "7277b39d7663e9a79c0b90bd8a2ed8050d0e7efe15c502d21007869dfd89eca7"
+    },
+    "analysis/final/smoke_validation/group_by_seed.csv": {
+      "before_sha256": "4dbb7d24b995fdf1ff4b5f4b538c5b13b49222e42a0f178f7684badd7df60864",
+      "after_sha256": "4dbb7d24b995fdf1ff4b5f4b538c5b13b49222e42a0f178f7684badd7df60864"
+    },
+    "analysis/final/smoke_validation/metrics_by_condition.csv": {
+      "before_sha256": "9acf49d0af69a1b6ff325d4b1bf7697e59618815e156d400a34ff3b3b2c1a486",
+      "after_sha256": "9acf49d0af69a1b6ff325d4b1bf7697e59618815e156d400a34ff3b3b2c1a486"
+    },
+    "analysis/final/smoke_validation/results_summary.json": {
+      "before_sha256": "a974fb02239c7d29465084902613fc1aedbaca76a83e44d97adf5458a3b1cd24",
+      "after_sha256": "a974fb02239c7d29465084902613fc1aedbaca76a83e44d97adf5458a3b1cd24"
+    },
+    "analysis/final/test/recall_change.csv": {
+      "before_sha256": "faf01511c5d4ca90930b95dc35952a0b4a48947e19969d8ad0144280e1b27741",
+      "after_sha256": "faf01511c5d4ca90930b95dc35952a0b4a48947e19969d8ad0144280e1b27741"
+    },
+    "analysis/final/test/per_class_recall.csv": {
+      "before_sha256": "53e096311871f9d39dcf537564b02f98642e4e2746a790d4a368f03b15e9b220",
+      "after_sha256": "53e096311871f9d39dcf537564b02f98642e4e2746a790d4a368f03b15e9b220"
+    },
+    "analysis/final/test/headline.csv": {
+      "before_sha256": "722d6592d0711acb5229b5cab6cd1d7e0d077aae2c3894c3959bc0d7d1352305",
+      "after_sha256": "722d6592d0711acb5229b5cab6cd1d7e0d077aae2c3894c3959bc0d7d1352305"
+    },
+    "analysis/final/test/group_by_seed.csv": {
+      "before_sha256": "0dfbbb8fb33bd6176a4539290087cced06472c92ba6023329130483482f91500",
+      "after_sha256": "0dfbbb8fb33bd6176a4539290087cced06472c92ba6023329130483482f91500"
+    },
+    "analysis/final/test/metrics_by_condition.csv": {
+      "before_sha256": "6cc477d0c132a69ce7e2c676ae31a63cb7b2af5be4ef293eb6e89dd8fdda6d6e",
+      "after_sha256": "6cc477d0c132a69ce7e2c676ae31a63cb7b2af5be4ef293eb6e89dd8fdda6d6e"
+    },
+    "analysis/final/test/results_summary.json": {
+      "before_sha256": "4740a02148e176f2ccc003dc0e88ad44d7038229b9b36647dd70e8098b530ddb",
+      "after_sha256": "4740a02148e176f2ccc003dc0e88ad44d7038229b9b36647dd70e8098b530ddb"
+    },
+    "analysis/final/validation/recall_change.csv": {
+      "before_sha256": "ac63c2e4b7b19301e2938dcc458282ce187ddfff4a8982d53a10d46f0ecf103a",
+      "after_sha256": "ac63c2e4b7b19301e2938dcc458282ce187ddfff4a8982d53a10d46f0ecf103a"
+    },
+    "analysis/final/validation/per_class_recall.csv": {
+      "before_sha256": "003d811d5d4920c2ad3375a97b74aa40398a37df8650dcf52d408b31d1a612f7",
+      "after_sha256": "003d811d5d4920c2ad3375a97b74aa40398a37df8650dcf52d408b31d1a612f7"
+    },
+    "analysis/final/validation/headline.csv": {
+      "before_sha256": "2eec23351866d32331c5fab1e017ab28054d267e80e9cddcc4533d1f2714927a",
+      "after_sha256": "2eec23351866d32331c5fab1e017ab28054d267e80e9cddcc4533d1f2714927a"
+    },
+    "analysis/final/validation/group_by_seed.csv": {
+      "before_sha256": "03baea50b0f9b8b346475117258906dedee8ecfff7469a6d64769b17f074f02b",
+      "after_sha256": "03baea50b0f9b8b346475117258906dedee8ecfff7469a6d64769b17f074f02b"
+    },
+    "analysis/final/validation/metrics_by_condition.csv": {
+      "before_sha256": "1f3041dfdd697c73a0a753e93c4b9188e5085990f41185ffc7316a5227a68791",
+      "after_sha256": "1f3041dfdd697c73a0a753e93c4b9188e5085990f41185ffc7316a5227a68791"
+    },
+    "analysis/final/validation/results_summary.json": {
+      "before_sha256": "d44fdcd59b92d8a0a9517d19389df9fbc8952661cf196072d3ff7bfe24b5cd76",
+      "after_sha256": "d44fdcd59b92d8a0a9517d19389df9fbc8952661cf196072d3ff7bfe24b5cd76"
+    }
+  }
+}

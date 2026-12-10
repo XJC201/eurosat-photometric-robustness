@@ -1,0 +1,194 @@
+% Select the standard text encoding before IEEEtran initializes its Times fonts.
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\input{results_values.tex}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\begin{document}
+\title{Effects of Brightness and Color Augmentation on\\
+Satellite Image Classification Robustness}
+\author{\IEEEauthorblockN{Jiachen Xu}
+\IEEEauthorblockA{DATASCI 507: Data Science Analytics using Python\\
+University of Michigan, Ann Arbor, MI, USA}}
+\maketitle
+\begin{abstract}
+\boldmath
+This study tests whether brightness and saturation augmentation improves EuroSAT RGB land-cover classification, which classes benefit, and whether gains extend beyond the training ranges. An ImageNet-pretrained ResNet-18 was fully fine-tuned under two regimes across three paired seeds and tested once under nine fixed conditions. Clean accuracy was \CleanPlain\% for plain training and \CleanAug\% for augmented training, a difference of $\CleanDiff$ percentage points (pp; 95\% paired image-bootstrap interval $[\CleanLow,\CleanHigh]$). In-range mean accuracy increased from \InPlain\% to \InAug\% ($\InDiff$ pp, $[\InLow,\InHigh]$); out-of-range accuracy increased from \OutPlain\% to \OutAug\% ($\OutDiff$ pp, $[\OutLow,\OutHigh]$). Dimming and desaturation caused the largest failures. Residential was most affected on average under plain training, while SeaLake remained stable. Augmentation improved robustness beyond its sampled ranges, although grayscale remained difficult. Intervals condition on the six fitted models; these synthetic tests do not establish geographic or atmospheric generalization.
+\end{abstract}
+\begin{IEEEkeywords}
+remote sensing, land-cover classification, data augmentation, robustness, transfer learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Land-cover maps support agriculture, urban planning, and environmental monitoring. Deep classifiers can be accurate on familiar satellite patches yet fail when illumination or color changes. EuroSAT~\cite{helber2019eurosat} provides a ten-class Sentinel-2 benchmark; Helber et al.\ reported 98.57\% overall accuracy, but their evaluation split differs from ours. Such clean accuracy does not establish photometric robustness.
+
+This project asks: RQ1: how does accuracy respond to brightness and saturation? RQ2: which land-cover classes are most sensitive? RQ3: does training-time augmentation improve accuracy within and beyond its training ranges, and at what clean-accuracy cost? The goal is a reproducible, class-level intervention study with one pretrained backbone, two training regimes, three paired seeds, and a test split reserved until the protocol and checkpoints were frozen. Contributions are a paired, seed-controlled comparison that separates in-range from out-of-range gains, a class-level account of which land-cover classes fail and how predictions collapse, and a reproducible pipeline with pinned data, weights, and saved per-image predictions.
+
+\section{Related Work}
+\textit{Representations.} Residual networks~\cite{he2016resnet} provide a practical transfer-learning backbone. SatMAE~\cite{cong2022satmae} learns temporal and multispectral representations through masked pretraining, while RemoteCLIP~\cite{liu2024remoteclip} aligns remote-sensing images and language. These advances motivate studying reliability alongside accuracy; this project does not retrain or rank foundation models.
+
+\textit{Robustness.} Mei et al.\ survey and benchmark natural and adversarial robustness in remote-sensing classification and detection, and release datasets with natural and adversarial noise for benchmarking~\cite{mei2024robustness}. REOBench evaluates Earth-observation foundation models across six tasks and twelve corruption types, and connects brightness changes to varying sun angles~\cite{li2025reobench}. Its evaluation found that masked-image-modeling, contrastive, and vision-language foundation models all degrade under corruption, with vision-language models comparatively more robust~\cite{li2025reobench}. Common-corruption benchmarks distinguish robustness from clean accuracy~\cite{hendrycks2019benchmarking}, and AugMix demonstrates a training-time augmentation approach~\cite{hendrycks2020augmix}.
+
+\textit{Color dependence.} Willbo et al.\ found segmentation networks generally more sensitive to texture than to color distortions~\cite{willbo2024impacts}. Their result does not determine the outcome for patch classification. Photometric shift also occurs within EuroSAT itself: Risser et al.\ report that about 3\% of EuroSAT RGB images show an atmospheric blue-veil effect, with markedly higher error rates on those images~\cite{risser2022survey}. Shortcut learning motivates testing potentially brittle cues~\cite{geirhos2020shortcut}, although an accuracy drop alone cannot identify a shortcut. Mixed augmentation, normalization, multispectral inputs, and domain pretraining are alternatives. Here, two controlled photometric operations isolate a feasible intervention and its class-specific effects.
+
+\section{Method}
+\subsection{Problem and Data}
+Inputs are RGB patches $x\in\{0,\ldots,255\}^{64\times64\times3}$ with labels in $\{0,\ldots,9\}$. A classifier $f_\theta(x)$ predicts class probabilities using cross-entropy training. The pinned Hugging Face EuroSAT RGB mirror~\cite{hf_eurosat} follows the split definitions associated with Neumann et al.~\cite{neumann2019indomain}: \NTrain{} training, \NVal{} validation, and \NTest{} test images. Training/validation audits found no missing labels, repeated IDs, or exact pixel duplicates. Before inference, a frozen rule checked test IDs and decoded pixels against both other splits and checked repeated test pixels. All three overlap counts were zero; \NDropped{} images were excluded and all \NTest{} were retained.
+
+Training minimizes the empirical cross-entropy
+\begin{equation}
+\min_{\theta}\ \frac{1}{N}\sum_{i=1}^{N}\ell_{\mathrm{CE}}\big(f_\theta(T_i(x_i)),\,y_i\big),
+\label{eq:objective}
+\end{equation}
+where $T_i$ is the identity for plain training and a randomly sampled photometric transform (Section~\ref{sec:transforms}) for augmented training, followed by resizing and normalization in both cases.
+
+\subsection{Transformations and Training}
+\label{sec:transforms}
+Pillow brightness and saturation operations are applied at native resolution:
+\begin{equation}
+x_b=\operatorname{clip}(b x),\quad
+x_s=\operatorname{clip}\big(g+s(x-g)\big),
+\end{equation}
+where $g$ is the RGB luma image and clipping limits channels to $[0,255]$. The actual implementation uses Pillow's 8-bit rounding. Brightness precedes saturation in both training and evaluation. Images are then resized bilinearly to $\InputSize\times\InputSize$ and normalized using ImageNet statistics.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/transformation_examples.png}
+\caption{Training-split Forest and River examples (not test images) under the original image, brightness $b \in \{0.5, 1.5\}$, and saturation $s \in \{0, 2\}$.}
+\label{fig:examples}
+\end{figure}
+
+ResNet-18~\cite{he2016resnet} uses pinned ImageNet-1k weights from Hugging Face~\cite{hf_resnet18}. Pretrained tensors are strictly loaded, the classifier is replaced with a ten-way layer, and all parameters are fine-tuned. Both regimes use Adam with learning rate $10^{-4}$, batch size \TrainBatch, and \TrainEpochs{} epochs. Clean validation macro-F1 selects the saved checkpoint; test results never select epochs.
+
+Plain training applies no photometric change. Augmented training independently samples $b\sim U[0.75,1.25]$ and $s\sim U[0.5,1.5]$ per image. No geometric augmentation is used. Within each seed (507, 508, 509), initialization, epoch budget, sample order, and checkpoint rule are shared. Augmentation factors depend on (seed, epoch, image index), independently of sample-order randomness. Saved hashes verify identical epoch orders within all three pairs.
+
+\subsection{Evaluation and Uncertainty}
+All six models use the same \NTest{} test images under \NConditions{} conditions: clean; brightness $b\in\{0.5,0.75,1.25,1.5\}$; and saturation $s\in\{0,0.5,1.5,2\}$, each varied alone. In-range boundaries are $b\in\{0.75,1.25\}$ and $s\in\{0.5,1.5\}$; the remaining four shifts are out-of-range. Equal condition weights describe this experiment because real-world frequencies are unknown. Training combines the operations, whereas evaluation changes one at a time.
+
+We report accuracy, macro-F1, and per-class recall. For correctness $c^{r}_{ikj}$ of image $i$, seed $k$, condition $j$, and regime $r$, the paired image difference for group $G$ is
+\begin{equation}
+d_i=\frac{1}{3|G|}\sum_{k=1}^{3}\sum_{j\in G}
+\left(c^{\mathrm{aug}}_{ikj}-c^{\mathrm{plain}}_{ikj}\right).
+\end{equation}
+The mean of $d_i$ estimates the accuracy difference. We resample image IDs with replacement \BootstrapRepeats{} times and use percentile 95\% intervals. Each ID carries all seeds, conditions, and regimes together. These intervals condition on the six fitted models; seed standard deviations (SDs) separately describe training variation. Spatial correlation may make image-level intervals optimistic.
+
+To contextualize brightening losses, we measure the fraction of channels with $x<255$ and $b x>255$, overall and by class. This distinguishes newly over-range channels from originally saturated values; it does not causally partition accuracy loss.
+
+\subsection{Python Implementation}
+Course tools include OOP-based PyTorch \texttt{Dataset} and \texttt{DataLoader} classes, NumPy sampling, scikit-learn metrics and baseline fitting, pandas aggregation and pivots, and Matplotlib/Seaborn figures. Run records retain revisions, weight/checkpoint hashes, sample-order hashes, and epoch metrics.
+
+\section{Results}
+\subsection{Setup and Validation Reference}
+The pipeline loads the pinned parquet splits, applies the photometric transform, resizes and normalizes images, fine-tunes and selects checkpoints on validation, freezes the protocol before a single test evaluation, and saves per-image predictions from which every table, interval, and figure is recomputed.
+
+All six runs used Apple-silicon MPS with PyTorch \TorchVersion{} and Python \PythonVersion. Summed run time, including per-epoch validation, was \TrainingHours{} h; it excludes final inference and analysis. For seeds 507/508/509, selected epochs were \PlainFiveZeroSevenEpoch/\PlainFiveZeroEightEpoch/\PlainFiveZeroNineEpoch{} for plain and \AugFiveZeroSevenEpoch/\AugFiveZeroEightEpoch/\AugFiveZeroNineEpoch{} for augmented training. Selected clean validation accuracy ranged from \ValMin\% to \ValMax\%.
+
+The proposal-stage logistic-regression reference used 30 full-image/quadrant RGB mean and standard-deviation features with training-only standardization. Its clean validation accuracy was \BaselineClean\% (macro-F1 \BaselineF), falling to \BaselineDark\% at $b=0.5$ and \BaselineGray\% at $s=0$. These are validation reference results; all CNN robustness results below are from the reserved test split.
+
+\subsection{Brightness and Saturation Sensitivity (RQ1)}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_robustness_curves.png}
+\caption{Test accuracy under separate brightness (a) and saturation (b) changes. Points average three seeds; bars show $\pm1$ SD. Shading marks the augmentation ranges; factor 1 is unchanged. Lines connect the evaluated conditions rather than additional measurements.}
+\label{fig:curves}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_recall_change_heatmap.png}
+\caption{Per-class recall change relative to each regime's own clean recall, averaged over three seeds (percentage points). B and S denote brightness and saturation factors. Negative values indicate losses. Cell labels are rounded to whole points; the prose uses the saved unrounded tables.}
+\label{fig:heatmap}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_confusion.png}
+\caption{Row-normalized test confusion matrices (\%), pooled over three seeds, for plain and augmented training at brightness 0.5 (a, b) and saturation 0 (c, d). Rows are true classes; columns are predictions; class names are abbreviated (e.g., HerbVeg is HerbaceousVegetation).}
+\label{fig:confusion}
+\end{figure*}
+Fig.~\ref{fig:curves} shows asymmetric failures: plain accuracy falls from \CleanPlain\% to \PlainDark\% under half brightness, versus \PlainBright\% under $b=1.5$. Grayscale is the worst condition at \PlainGray\%, compared with \PlainVivid\% at $s=2$. Thus, removing brightness or chromatic information is more damaging here than increasing it.
+
+Augmentation raises accuracy at $b=0.5$ to \AugDark\% and at $s=0$ to \AugGray\%. It also reaches \AugBright\% at $b=1.5$ and \AugVivid\% at $s=2$. The out-of-range benefit therefore extends beyond trained coefficient intervals. Grayscale remains a substantial residual weakness. Mean macro-F1 corroborates this pattern: plain/augmented clean scores are \PlainCleanF/\AugCleanF, versus \PlainGrayF/\AugGrayF{} under grayscale.
+
+\subsection{Class Sensitivity (RQ2)}
+Define average class sensitivity by its mean recall change across the eight shifts. In Fig.~\ref{fig:heatmap}, Residential has the largest average negative change under plain training (\PlainResidential{} pp), followed by PermanentCrop (\PlainCrop{} pp) and Forest (\PlainForest{} pp). SeaLake is least affected, with a mean change of \PlainSeaLake{} pp. The most severe individual changes occur for Residential (\ResidentialGrayDrop{} pp) and Pasture (\PastureGrayDrop{} pp) under grayscale; Residential's change at half brightness is \ResidentialDarkDrop{} pp.
+
+Augmentation reduces Residential's average loss to \AugResidential{} pp. The remaining largest average losses shift to PermanentCrop (\AugCrop{} pp) and Forest (\AugForest{} pp), while SeaLake remains stable (\AugSeaLake{} pp). Thus, improvement is class-dependent and changes the sensitivity ranking.
+
+Fig.~\ref{fig:confusion} shows the confusion patterns behind these drops. Pooling three seeds, plain grayscale predictions assign \PlainGrayHerb\% of images to HerbaceousVegetation (true share \HerbTrueShare\%; clean predictions \PlainCleanHerb\%), versus \AugGrayHerb\% with augmentation. Under plain grayscale, \ResidentialGrayHerb\% of Residential and \PastureGrayHerb\% of Pasture test images are predicted as HerbaceousVegetation. At $b=0.5$, \PlainDarkForestSea\% of Forest test images are predicted as SeaLake, versus \AugDarkForestSea\% with augmentation. This concentration in a few classes is consistent with shortcut-learning concerns~\cite{geirhos2020shortcut}, but does not prove a particular color shortcut.
+
+Newly over-range channel fractions are \ClipAllMild\% at $b=1.25$ and \ClipAllStrong\% at $b=1.5$. Industrial has the largest clipping fractions (\ClipIndustrialMild\% and \ClipIndustrialStrong\%), followed by AnnualCrop (\ClipAnnualMild\% and \ClipAnnualStrong\%). Clipping alone cannot explain class-specific performance or measure the semantic information lost.
+
+\subsection{Augmentation Gains and Clean Accuracy (RQ3)}
+\begin{table}[!t]
+\centering
+\caption{Test Accuracy by Condition Group}
+\label{tab:headline}
+\input{headline_table.tex}
+\par\vspace{3pt}\parbox{\columnwidth}{\footnotesize Accuracy in \%, mean $\pm$ SD over three seeds. $\Delta$ is augmented minus plain, computed before rounding; 95\% intervals use \BootstrapRepeats{} paired image-ID bootstrap replicates and condition on the six fitted models. In-range and out-of-range groups each average four conditions.}
+\end{table}
+Table~\ref{tab:headline} separates the range groups. The in-range gain is $\InDiff$ pp (95\% interval $[\InLow,\InHigh]$); the out-of-range gain is larger at $\OutDiff$ pp ($[\OutLow,\OutHigh]$). Both intervals exclude zero. All three seed pairs improve on both transformed groups; out-of-range per-seed gains span \OutSeedMin--\OutSeedMax{} pp. The secondary eight-condition gain is $\AllDiff$ pp, but that mixed summary conceals the range difference.
+
+Clean accuracy changes by $\CleanDiff$ pp, with interval $[\CleanLow,\CleanHigh]$. The point estimate suggests a small clean-accuracy cost, but the interval includes zero and the individual seed differences have mixed signs. The data therefore support transformed-image gains without establishing a nonzero clean cost for the fixed models.
+
+\section{Conclusion}
+For RQ1, plain clean accuracy of \CleanPlain\% concealed large failures under dimming (\PlainDark\%) and grayscale (\PlainGray\%). For RQ2, Residential was most sensitive on average and SeaLake least affected; augmentation improved Residential's average recall change from \PlainResidential{} to \AugResidential{} pp. Under grayscale, plain-model predictions collapsed toward HerbaceousVegetation (\PlainGrayHerb\% of test images); augmentation reduced this share to \AugGrayHerb\%. For RQ3, augmentation improved in-range accuracy by \InDiff{} pp and out-of-range accuracy by \OutDiff{} pp, with a small, uncertain clean difference of $\CleanDiff$ pp. The controlled comparison answers the goal: gains extend beyond the sampled training ranges, with uneven class benefits and persistent grayscale weakness.
+
+Limits include a single backbone/dataset, three seed pairs, synthetic transformations, and possible spatial dependence despite zero exact overlap. Brightness and saturation are not physical atmosphere or sensor models. The combined intervention cannot attribute gains to one operation. Single-operation ablations and independently validated real shifts, such as blue-veiled EuroSAT images discussed by Risser et al.~\cite{risser2022survey}, are future work; geographic transfer remains untested.
+
+\section*{Use of Generative AI}
+The author set the research direction, made the final experimental and analysis decisions, and verified the code, numbers, and citations before submission. Following course policy and U-M guidance~\cite{umich_genai}, GenAI tools assisted under the author's direction: Codex with topic refinement, literature search, coding, pilot runs, writing, and repository organization; Claude with proposal and report review, drafting and verifying the final-experiment scripts, and initial drafts of the Introduction, Related Work, and Method.
+
+\begin{thebibliography}{15}
+\bibitem{helber2019eurosat}
+P.~Helber, B.~Bischke, A.~Dengel, and D.~Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol.~12, no.~7, pp.~2217--2226, 2019, doi: 10.1109/JSTARS.2019.2918242.
+
+\bibitem{he2016resnet}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~770--778, doi: 10.1109/CVPR.2016.90.
+
+\bibitem{cong2022satmae}
+Y.~Cong, S.~Khanna, C.~Meng, P.~Liu, E.~Rozi, Y.~He, M.~Burke, D.~B. Lobell, and S.~Ermon, ``SatMAE: Pre-training transformers for temporal and multi-spectral satellite imagery,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~35, 2022, pp.~197--211.
+
+\bibitem{liu2024remoteclip}
+F.~Liu, D.~Chen, Z.~Guan, X.~Zhou, J.~Zhu, Q.~Ye, L.~Fu, and J.~Zhou, ``RemoteCLIP: A vision language foundation model for remote sensing,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol.~62, Art. no.~5622216, 2024, doi: 10.1109/TGRS.2024.3390838.
+
+\bibitem{mei2024robustness}
+S.~Mei, J.~Lian, X.~Wang, Y.~Su, M.~Ma, and L.-P. Chau, ``A comprehensive study on the robustness of deep learning-based image classification and object detection in remote sensing: Surveying and benchmarking,'' \emph{J. Remote Sens.}, vol.~4, Art. no.~0219, 2024, doi: 10.34133/remotesensing.0219.
+
+\bibitem{li2025reobench}
+X.~Li, Y.~Tao, S.~Zhang, S.~Liu, Z.~Xiong, C.~Luo, L.~Liu, M.~Pechenizkiy, X.~X. Zhu, and T.~Huang, ``REOBench: Benchmarking robustness of Earth observation foundation models,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2025. [Online]. Available: \url{https://arxiv.org/abs/2505.16793}
+
+\bibitem{hendrycks2019benchmarking}
+D.~Hendrycks and T.~Dietterich, ``Benchmarking neural network robustness to common corruptions and perturbations,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2019. [Online]. Available: \url{https://arxiv.org/abs/1903.12261}
+
+\bibitem{hendrycks2020augmix}
+D.~Hendrycks, N.~Mu, E.~D. Cubuk, B.~Zoph, J.~Gilmer, and B.~Lakshminarayanan, ``AugMix: A simple data processing method to improve robustness and uncertainty,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2020. [Online]. Available: \url{https://arxiv.org/abs/1912.02781}
+
+\bibitem{willbo2024impacts}
+M.~Willbo, A.~Pirinen, J.~Martinsson, E.~Listo~Zec, O.~Mogren, and M.~Nilsson, ``Impacts of color and texture distortions on Earth observation data in deep learning,'' arXiv:2403.04385, 2024.
+
+\bibitem{risser2022survey}
+L.~Risser, A.~Picard, L.~Hervier, and J.-M. Loubes, ``A survey of identification and mitigation of machine learning algorithmic biases in image analysis,'' arXiv:2210.04491, 2022.
+
+\bibitem{geirhos2020shortcut}
+R.~Geirhos, J.-H. Jacobsen, C.~Michaelis, R.~Zemel, W.~Brendel, M.~Bethge, and F.~A. Wichmann, ``Shortcut learning in deep neural networks,'' \emph{Nature Mach. Intell.}, vol.~2, no.~11, pp.~665--673, 2020, doi: 10.1038/s42256-020-00257-z.
+
+\bibitem{hf_eurosat}
+PyTorch Image Models, ``timm/eurosat-rgb,'' Hugging Face dataset card, revision b4e28552\allowbreak{}cd5f3932\allowbreak{}b6abc37e\allowbreak{}b20d3e84\allowbreak{}901ad728, 2024. [Online]. Available: \url{https://huggingface.co/datasets/timm/eurosat-rgb}
+
+\bibitem{neumann2019indomain}
+M.~Neumann, A.~S. Pinto, X.~Zhai, and N.~Houlsby, ``In-domain representation learning for remote sensing,'' arXiv:1911.06721, 2019.
+
+\bibitem{hf_resnet18}
+PyTorch Image Models, ``timm/resnet18.tv\_in1k,'' Hugging Face model card, revision bbd144b3\allowbreak{}e5565108\allowbreak{}aad885f1\allowbreak{}45491d11\allowbreak{}bc6ce807, 2025. [Online]. Available: \url{https://huggingface.co/timm/resnet18.tv_in1k}
+
+\bibitem{umich_genai}
+University of Michigan, ``U-M guidance for students,'' U-M Generative AI. [Online]. Available: \url{https://genai.umich.edu/resources/students}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "frozen_at_utc": "2026-12-05T07:58:09.212254+00:00",
+  "protocol_hash": "fbdeeb5971d77df84beac340ddc54b4bef286aac5bc2bb4a40166e9796ed0e21",
+  "checkpoint_sha256": {
+    "plain_seed507": "2e77b10de171a66dbfb9140ddd1817e011dae1f97eb642793cb121557a58c9b8",
+    "augmented_seed507": "58c4408d8ac8c0f7bf87020441a362db105177f157f287a8e878f9f8aa7d0ddd",
+    "plain_seed508": "0d918f662c4507b8b354596adeba3b710604a26e1e9aeacc77c7cea0738c0d67",
+    "augmented_seed508": "91b3404ed6eec25050d76ff297c965bcf16c99edec938dcebef8f685f83ae9c5",
+    "plain_seed509": "ef51cc57b76af78b0c9a9f31482bf9c24129be97fb4965f6cb1f010341babbd8",
+    "augmented_seed509": "8ceaede229411a2de837a43521e4aa434e7bd1dd9bdfb279da7594a484a3d555"
+  }
+}

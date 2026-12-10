@@ -1,0 +1,1 @@
+Expected insight: I expect the class-level sensitivity curves to show whether photometric augmentation improves robustness beyond its training range or mainly shifts errors among land-cover classes.

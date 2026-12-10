@@ -1,0 +1,127 @@
+{
+  "dataset": "timm/eurosat-rgb",
+  "revision": "b4e28552cd5f3932b6abc37eb20d3e84901ad728",
+  "seed": 507,
+  "test_images_loaded": false,
+  "feature_definition": "30 RGB features: mean/std for the full image and four fixed quadrants.",
+  "splits": {
+    "train": {
+      "n": 16200,
+      "classes": {
+        "AnnualCrop": 1791,
+        "Forest": 1787,
+        "HerbaceousVegetation": 1799,
+        "Highway": 1505,
+        "Industrial": 1492,
+        "Pasture": 1195,
+        "PermanentCrop": 1481,
+        "Residential": 1863,
+        "River": 1460,
+        "SeaLake": 1827
+      },
+      "missing_label": 0,
+      "missing_image": 0,
+      "dimensions": {
+        "(64, 64)": 16200
+      },
+      "modes": {
+        "RGB": 16200
+      },
+      "duplicate_image_ids": 0,
+      "duplicate_byte_hashes": 0,
+      "duplicate_pixel_hashes": 0,
+      "decode_errors": 0,
+      "audit_seconds": 4.1131680000107735
+    },
+    "validation": {
+      "n": 5400,
+      "classes": {
+        "AnnualCrop": 613,
+        "Forest": 605,
+        "HerbaceousVegetation": 628,
+        "Highway": 499,
+        "Industrial": 507,
+        "Pasture": 409,
+        "PermanentCrop": 481,
+        "Residential": 583,
+        "River": 511,
+        "SeaLake": 564
+      },
+      "missing_label": 0,
+      "missing_image": 0,
+      "dimensions": {
+        "(64, 64)": 5400
+      },
+      "modes": {
+        "RGB": 5400
+      },
+      "duplicate_image_ids": 0,
+      "duplicate_byte_hashes": 0,
+      "duplicate_pixel_hashes": 0,
+      "decode_errors": 0,
+      "audit_seconds": 1.358146750018932
+    }
+  },
+  "cross_split_overlap": {
+    "image_ids": 0,
+    "byte_hashes": 0,
+    "pixel_hashes": 0
+  },
+  "pilot_fit_seconds": 0.6184795000590384,
+  "pilot": [
+    {
+      "condition": "clean",
+      "factor": 1.0,
+      "accuracy": 0.7153703703703703,
+      "macro_f1": 0.7011595374590333
+    },
+    {
+      "condition": "brightness",
+      "factor": 0.5,
+      "accuracy": 0.21592592592592594,
+      "macro_f1": 0.10569819285486644
+    },
+    {
+      "condition": "brightness",
+      "factor": 0.75,
+      "accuracy": 0.4922222222222222,
+      "macro_f1": 0.4513203142687533
+    },
+    {
+      "condition": "brightness",
+      "factor": 1.25,
+      "accuracy": 0.602037037037037,
+      "macro_f1": 0.5734257683922032
+    },
+    {
+      "condition": "brightness",
+      "factor": 1.5,
+      "accuracy": 0.45,
+      "macro_f1": 0.37853016397282835
+    },
+    {
+      "condition": "saturation",
+      "factor": 0.0,
+      "accuracy": 0.3448148148148148,
+      "macro_f1": 0.23949859721958094
+    },
+    {
+      "condition": "saturation",
+      "factor": 0.5,
+      "accuracy": 0.4701851851851852,
+      "macro_f1": 0.37986714111690745
+    },
+    {
+      "condition": "saturation",
+      "factor": 1.5,
+      "accuracy": 0.5957407407407408,
+      "macro_f1": 0.5729031738695904
+    },
+    {
+      "condition": "saturation",
+      "factor": 2.0,
+      "accuracy": 0.47129629629629627,
+      "macro_f1": 0.43586145052672204
+    }
+  ]
+}

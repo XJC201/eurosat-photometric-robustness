@@ -1,0 +1,9 @@
+Revision completion record (2026-11-23)
+P0: recent relevant literature and possible approaches added; real ResNet-18 pilot executed; explicit SG1-SG5; physical motivation and potential challenges clarified.
+P1 core: full fine-tuning selected from feasibility timing; in-range/out-of-range summaries separated; shared fixed-order Pillow function; BatchNorm behavior documented; input-defined clipping statistics measured; HF model pinned and hash checked.
+P1 stretch: blue-veil remains exploratory with training-fitted rule and manual validation; single-operation ablations remain optional. Neither is presented as completed.
+P2: split provenance, exact lecture mapping, external figure legend, reference metadata and IEEE-style entries, week/date timeline updated.
+Both documents use the same nine-condition protocol, bootstrap 2000/95%, seeds, full tuning and no geometry.
+Corrections to review: no guaranteed augmentation gain; freezing is not automatically a confound; saturation is not a haze simulator; 98.57% is not an accuracy ceiling; output==255 is not a sufficient clipping definition; no universal gap inferred from one EuroSAT-C mirror.
+Original PDFs/builders preserved under output/archive/before_review_revision.
+Final six-model experiment and final test evaluation remain pending.

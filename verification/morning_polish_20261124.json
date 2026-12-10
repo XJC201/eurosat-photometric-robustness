@@ -1,0 +1,50 @@
+{
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "only_authorized_text_changes": true,
+  "L1": true,
+  "framework_and_shared_layout_code_unchanged": true,
+  "page_count": 5,
+  "L2_normal_body_font_size": 10.3,
+  "L2_normal_body_color_and_weight": true,
+  "figure_1_intact_page": 2,
+  "figure_1_image_unchanged": true,
+  "timeline_intact_page": 4,
+  "references_page_5_unchanged": true,
+  "all_15_references_on_page_5": true,
+  "body_bounds": [
+    {
+      "page": 1,
+      "bottom": 628.523
+    },
+    {
+      "page": 2,
+      "bottom": 727.25
+    },
+    {
+      "page": 3,
+      "bottom": 630.223
+    },
+    {
+      "page": 4,
+      "bottom": 688.599
+    },
+    {
+      "page": 5,
+      "bottom": 518.142
+    }
+  ],
+  "pdf_sha256": "0de6970c119df5ef167b6b25c73e2895b360598f30488242404c274ad7b61b39",
+  "source_workbook_sha256": "9a1d27bc1207d3ac8334405a4115e066e0fbc7c0fbc50cb363398b07d506d945",
+  "visual_review_passed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

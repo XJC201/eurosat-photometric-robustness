@@ -1,0 +1,10 @@
+{
+  "pages": 5,
+  "only_added_requested_sentence": true,
+  "changed_pages": [
+    1
+  ],
+  "pages_2_to_5_pixel_identical": true,
+  "chinese_pdf_unchanged": true,
+  "sha256": "492efd0dfaee48eeeb5b3fbf49083b2fd91fb26c934cc193b1767a601a97e9dc"
+}

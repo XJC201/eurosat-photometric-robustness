@@ -1,0 +1,21 @@
+{
+  "task_A": "complete",
+  "task_B": "complete",
+  "task_C_executed": false,
+  "original_pilot_unchanged": true,
+  "fonts_and_margins_unchanged": true,
+  "documents": {
+    "EuroSAT_Project_Proposal": {
+      "pages": 5,
+      "bytes": 236495,
+      "image_count": 1,
+      "sha256": "5afd1770f09e61d6c5f81fd838e19fe8b452bce87fa344741d9c1fe12dcdeede"
+    },
+    "EuroSAT_Detailed_Research_Framework_CN": {
+      "pages": 7,
+      "bytes": 382782,
+      "image_count": 1,
+      "sha256": "c8f84f9a72057d15a0eeabc2415a10271290a1d31cb211a38d9353c868762c18"
+    }
+  }
+}

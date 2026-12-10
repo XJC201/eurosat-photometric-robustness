@@ -1,0 +1,333 @@
+SOURCE arXiv:2505.16793 | PDF page 2
+models can be divided into unimodal pre-trained foundation models (e.g., SatMAE [5], RingMo [6],
+ScaleMAE [7], SpectralGPT [8]) and vision-language foundation models (e.g., RemoteCLIP [ 9],
+GeoRSCLIP [10], RSGPT [11], GeoChat [12]). These EOFMs have demonstrated their powerful
+performance in numerous downstream tasks. A comprehensive review of EOFMs can be found
+in [13–19].
+Despite advancements in EOFMs, there remains a significant gap in systematically benchmarking
+their robustness towards image perturbations. Remote sensing images are particularly susceptible to
+factors such as weather conditions or sensor discrepancies, which can introduce significant noise and
+variability [20–22], posing challenges to current EOFMs. Therefore, developing a comprehensive
+benchmark to evaluate and compare the robustness of these models holds great academic and practical
+significance. Such benchmarking efforts can guide the design of highly robust EOFMs that effectively
+adapt to noise and data variability, ensuring stable and reliable results under diverse conditions.
+To achieve this, we introduceREOBench, a comprehensiveBenchmark designed to evaluate the
+Robustness ofEarthObservation foundation models, covering state-of-the-art models based on
+masked image modeling, contrastive learning, and large language models. REOBench focuses on
+high-resolution optical remote sensing images, which are widely used in real-world applications such
+as urban planning and disaster response. We conducted experiments onsixwidely studied remote
+sensing image understanding tasks, covering both vision-centric and vision-language tasks, under
+twelvetypes of perturbations. These include both appearance-based corruptions (e.g., noise, blur,
+haze) and geometric distortions (e.g., rotation, scale, translation), applied at varying severity levels
+to simulate realistic environmental and sensor-induced challenges. Our evaluation yields three key
+findings:
+⋆ Existing Earth observation foundation models suffer noticeable performance degradation under
+common image corruptions, with particularly sharp drops for the models based on masked image
+modeling.
+⋆ The degree of vulnerability to image corruptions varies across tasks, model architectures, and types
+of perturbations, with performance drop varying from less than 1% to over 20%.
+⋆ Vision-language foundation models exhibit greater robustness to visual perturbations compared to
+vision-centric foundation models, particularly in image-level scene classification tasks.
+In summary, REOBench provides the first large-scale, task-diverse, and perturbation-rich benchmark
+for evaluating robustness in EOFMs. It offers actionable insights for the research community and
+serves as a stepping stone toward building more reliable, generalizable, and trustworthy AI systems
+for Earth observation.
+2 REOBench Dataset
+To systematically evaluate the robustness of EOFMs, we construct a benchmark dataset by incorporat-
+ing widely used remote sensing datasets spanning diverse tasks. Specifically, we include AID [23] for
+scene classification, ISPRS Potsdam [24] for semantic segmentation, DIOR [25] for object detection,
+and three subsets from VRSBench [26] for image captioning, visual question answering (VQA), and
+visual grounding. These datasets are selected based on their popularity, diversity of content, and
+relevance to the tasks under evaluation.
+2.1 Corruptions in Remote Sensing Images
+Remote sensing platforms are subject to a wide range of visual degradations that differ significantly
+from those encountered by ground-based cameras. To systematically evaluate the robustness of
+RSFMs, we construct a benchmark comprising12 synthetic corruptions, categorized into three
+types:environmental,sensor-induced, andgeometric. Each corruption is generated using physically
+or statistically grounded procedures to ensure the resulting images remain photorealistic while
+faithfully reflecting failure modes commonly observed in satellite and UA V imagery.
+Environmental Corruptions.Atmospheric and illumination variations constitute predominant envi-
+ronmental degradations. For instance,Cloudocclusions substantially obscure optical remote sensing
+data, severely impacting scene interpretability [ 27, 28]. Variations inBrightnessresulting from
+shifting sun angles affect radiometric stability and degrade feature matching and object recognition
+2
+
+SOURCE arXiv:2505.16793 | PDF page 3
+performance [29, 30].Haze, caused by aerosol scattering, significantly lowers image contrast and
+impairs detection and classification accuracy [31, 32]. Following established benchmarks [33], we
+simulate these environmental corruptions using physically motivated image augmentation techniques.
+Sensor-induced Corruptions.Imperfections during sensor capture or data transmission introduce
+various degradations.Gaussian Blur, indicative of defocusing or modulation transfer function
+(MTF) degradation, compromises tie-point accuracy and feature localization [ 34, 35].Motion
+Blur, arising from platform vibrations or rapid movements, negatively impacts object detection and
+tracking in aerial inspections [36].Gaussian NoiseandSalt & Pepper Noise, simulating electronic
+interference and bit-flip errors respectively, significantly decrease segmentation and classification
+accuracy [37, 38].Sensor Gapdegradations, exemplified by the Landsat-7 SLC-off issue, necessitate
+specialized gap-filling methodologies [39, 40]. Furthermore,Compressionartifacts, such as those
+from JPEG/JPEG2000, substantially impair the quality of CNN feature extraction [41]. These sensor-
+induced corruptions are replicated through established augmentation and simulation protocols in line
+with existing research [33, 42].
+Geometric Corruptions.Geometric distortions originate primarily from variations in sensor ori-
+entation, altitude, and registration accuracy.Rotationcaused by platform roll or yaw introduces
+inconsistencies in orientation-sensitive feature extraction processes [43].Scalealterations resulting
+from altitude fluctuations pose significant challenges for detectors lacking robust multi-scale adapt-
+ability [44].Translation, modeling inaccuracies due to GPS drift, registration errors, or parallax,
+adversely affects pixel-aligned or patch-based analysis methods [45]. To effectively simulate these
+geometric degradations, we apply spatial transformations, including imageRotation,Scaling, and
+Translation, to remote sensing images.
+In total, these corruption categories encompass twelve distinct types. Each type of corruption is
+applied consistently across all datasets at five severity levels. Fig. 1 illustrates one example of original
+and corrupted images.
+Original
+ Motion blur-1
+ Motion blur-2
+ Motion blur-3
+ Motion blur-4
+ Motion blur-5
+Brightness
+ Cloud
+ Compression
+ Gap
+ Gauss Blur
+ Gauss Noise
+Haze
+ Motion Blur
+ Rotate
+ Salt & Pepper
+ Scale
+ Translate
+Figure 1: Example of perturbed images. In the first row, we present the original clean image alongside
+images perturbed by five levels of motion blur. The second and third rows illustrate examples of
+images corrupted by a range of perturbation types.
+2.2 Definition of Corruption Robustness
+We formalize the corruption robustness of EOFMs as its ability to maintain task performance in the
+presence of realistic geophysical and sensor-induced degradations frequently encountered in Earth
+3
+
+SOURCE arXiv:2403.04385 | PDF page 1
+ICLR 2024 Machine Learning for Remote Sensing (ML4RS) Workshop
+IMPACTS OF COLOR AND TEXTURE DISTORTIONS ON
+EARTH OBSERVATION DATA IN DEEP LEARNING
+Martin Willbo1, Aleksis Pirinen 1, John Martinsson 1,2, Edvin Listo Zec 1,3,
+Olof Mogren1,4, Mikael Nilsson 2
+1RISE Research Institutes of Sweden
+2Centre for Mathematical Sciences, Lund University, Sweden
+3KTH Royal Institute of Technology
+4Swedish Centre for Impacts of Climate Extremes (climes)
+{martin.willbo@ri.se, aleksis.pirinen@ri.se, john.martinsson@ri.se
+edvin.listo.zec@ri.se, olof.mogren@ri.se, mikael.nilsson@math.lth.se }
+ABSTRACT
+Land cover classification and change detection are two important applications of
+remote sensing and Earth observation (EO) that have benefited greatly from the
+advances in deep learning. Convolutional and transformer-based U-net models
+are the state-of-the-art architectures for these tasks, and their performances have
+been boosted by an increased availability of large-scale annotated EO datasets.
+However, the influence of different visual characteristics of the input EO data on a
+model’s predictions is not well understood. In this work we systematically exam-
+ine model sensitivities with respect to several color- and texture-based distortions
+on the input EO data during inference, given models that have been trained without
+such distortions. We conduct experiments with multiple state-of-the-art segmenta-
+tion networks for land cover classification and show that they are in general more
+sensitive to texture than to color distortions. Beyond revealing intriguing charac-
+teristics of widely used land cover classification models, our results can also be
+used to guide the development of more robust models within the EO domain.
+1 I NTRODUCTION
+Land cover classification is a key application for remote sensing and Earth observation (EO) data, as
+it provides essential information for various domains, such as urban planning, environmental moni-
+toring, disaster management, and agriculture. Deep neural networks, such as CNNs and transform-
+ers, have demonstrated impressive capabilities and results for processing satellite imagery (Florian
+& Adam, 2017; Wang et al., 2022; Zhao et al., 2023). However, these models, and the methods used
+to regularize them (e.g. common image augmentation techniques), are mostly developed and tested
+on standard imagery (e.g. from ImageNet), which may differ from EO images in several aspects.
+For instance, previous studies have shown that CNNs trained on ImageNet rely more on texture than
+on color or shape (Hermann et al., 2020). Such dependencies are less explored in the EO domain,
+where texture and color may change due to factors such as seasonality, weather, and sensor noise. It
+is thus essential to understand how different types of visual features and data distortions affect the
+performance and robustness of deep learning models for EO tasks, and to develop new models and
+methods that are more suitable for EO data (Rolf et al., 2024).
+In this work we aim to provide a better understanding of how different types of test time distortions
+affect the performance of popular models trained on EO data for land cover classification, and to
+motivate the development of new data augmentation techniques that are more appropriate for EO
+models. We study the inductive biases and invariances of popular deep learning models for land
+cover classification, by applying various test time image distortions that the models have not seen
+during training. We propose a set of image distortion functions that are independently applied per
+image and semantic class in land cover data: (i) converting the pixels of a class into gray-scale 1
+(color distortion), and (ii) randomly swapping pixel values within a class in an image (texture dis-
+tortion); see Fig. 1. We then evaluate the performance of the models on OpenEarthMap Xia et al.
+1Other transformations are also explored in the appendix.
+1
+arXiv:2403.04385v2  [cs.CV]  12 Apr 2024
+
+SOURCE arXiv:2403.04385 | PDF page 2
+ICLR 2024 Machine Learning for Remote Sensing (ML4RS) Workshop
+Figure 1: Example image from the training dataset (OpenEarthMap). The class considered here is
+tree. Yellow and dark blue respectively show pixels predicted astree and not tree. Top row: Original
+image, image with gray-scale transformation (color distortion) applied, and image with pixel-swap
+transformation (texture distortion) applied, respectively. Note that in the middle, the trees are gray
+even if they appear to be in color at a glance. Bottom row: Model predictions for the corresponding
+images in the first row. The transformations are defined in §3; more transformations are explored in
+the appendix. Predictions made using U-Net-Efficientnet-B4.
+(2023), a large-scale and fully labeled benchmark dataset of high-resolution aerial images, under
+different distortion settings. Our results reveal the strengths and limitations of deep learning models
+for land cover classification, and offer guidance for future research and improvement.
+2 R ELATED WORK
+Image distortions, such as blur, noise, contrast variation, and JPEG compression, can substantially
+degrade the accuracy of deep neural networks (DNNs) when applied to the input data. This phe-
+nomenon has been demonstrated by Dodge & Karam (2016), who evaluated the impact of different
+quality distortions on CNNs. Zhou et al. (2017) further investigated the performance of CNNs under
+blur and noise distortions, and proposed to improve the model robustness by re-training with noisy
+data. Our work is related to these works, as we also investigate the robustness of DNNs on distorted
+data. However, our focus is to investigate model sensitivities specifically on EO data, and we leave
+the development of more robust solutions to future work.
+It was shown by Hermann et al. (2020) that common augmentation techniques, such as Random
+Resized Crop, can introduce bias towards texture rather than shape in the domain of standard image
+classification. They postulated that aggressive crops may remove distinguishing shape information
+and push the network to learn to discriminate by texture. We show that DNNs trained on EO data are
+inherently biased to discriminate by texture even without applying such augmentation techniques.
+Contemporary work by (Gong et al., 2024) explores segmentation model sensitivity with respect to
+color variances that are introduced at test time in the standard image domain. They also propose
+training strategies oriented towards rendering models invariant to color perturbations. However,
+as our results suggest, segmentation models trained on EO data are already largely color invariant
+without applying such training strategies. This in turn points to important differences between biases
+in models trained on data from these two domains.
+3 E XPERIMENTAL SETUP AND DESCRIPTION OF IMAGE DISTORTIONS
+We train and evaluate three models – both CNN- and transformer-based ones – on OpenEarthMap,
+a large-scale benchmark for land cover classification. It contains 5,000 aerial and satellite images
+2
+
+SOURCE arXiv:2210.04491 | PDF page 10
+A survey of Identiﬁcation and mitigation of Machine Learning algorithmic biases in Image Analysis
+extends stability requirements to achieve fairness by controlling the output of the algorithm in the worst distributional
+case around the observed empirical distribution.
+5 A use-case for EuroSAT
+We now illustrate the notions and concepts of algorithmic bias that can be encountered in industrial applications on the
+RGB version of the EuroSAT dataset3 [3]. It contains 27000 remote sensing images of 64× 64 pixels with a ground
+sampling distance of 10 meters. The RGB channels were also reconstructed based on the original 13-band Sentinel-2
+satellite images. Each image has a label indicating the kind of land it covers, as shown in Fig. 2-(left).
+Industrial Buildings Residencial Buildings Annual Crop Permanent Crop River
+ForestPastureHighwayHerbaceous VegetationSea & Lake Bluish patches
+Figure 2: (Left) Images out of the 10 classes of the EuroSAT dataset. Illustration taken from [3] (Right) Images of the
+EuroSAT dataset for which the reconstruction in the RGB color space produced the blue-veil effect.
+.
+5.1 The blue veil effect in the EuroSAT dataset
+The blue-veil effect is caused by uncommon atmospheric conditions when acquiring Sentinel-2 images on the original
+13 spectral bands, and becomes particularly noticeable when they are transformed into the visible spectrum. In essence,
+the picture acquires a blueish hue, as depicted in Fig. 2-(right), that can trick classiﬁcation models into thinking that
+it contains a mass of water. About 3% of the dataset is corrupted by what we call the blue-veil effect. Importantly,
+this blue-veil effect will provide us below a typical example of algorithmic bias with an unknown sensitive variable in
+high-dimensional data. As we will see, blue-veil images indeed tend to be harder to classify than other images.
+5.2 Detecting sensitive variables without additional metadata
+We explain hereafter how to detect the blue-veil effect as a potential source of bias. The ﬁrst step is to estimate the
+importance of each observation of the training dataset for a pre-trained model. This information will then be employed
+by clustering algorithms on speciﬁc image representations in order to automatically ﬁnd the discriminated group.
+We opted for the technique of [114], where ﬁrst order approximations of NN inﬂuence functions were used to determine
+the importance of each training observation in the trained model. With this objective in mind, a simple and generic
+4-layer CNN was trained until convergence. Then, we observed that among the 25 most inﬂuential images, 7 of them
+were blue-veiled images, although such images only represent 3% of the whole dataset. This suggests that training the
+classiﬁer on blue-veil images is a complex task, or at least that the image features used to classify these images seem to
+be different than those of the other images.
+Since the blue-veil pattern has been semi-automatically identiﬁed on several images, we can change the image
+representation so that a clustering algorithm will straightforwardly ﬁnd and isolate all the images with this pattern in the
+training and test sets. For the blue-veiled images, we simply transform the RGB (Red, Green, Blue) color space into an
+HSV (Hue, Saturation, Value) space, where the blue-veil images can be characterized by dominant blue colors in the
+Value channel and reasonably luminous colors in the Hue channel. By using a spectral clustering algorithm on HSV
+images, we distinguish three image clusters, as shown Fig. 3. The ﬁrst cluster contains normal-looking images, the
+second one mostly has large and dark rivers, and a last one represents the blue-veiled images we are looking for.
+3https://madm.dfki.de/downloads
+10
+
+SOURCE arXiv:2210.04491 | PDF page 11
+A survey of Identiﬁcation and mitigation of Machine Learning algorithmic biases in Image Analysis
+Cluster 0 Cluster 1 Cluster 2
+Nb. train im.: 3589 
+Nb. test im.: 1169
+Error in train: 1%
+Error in test: 4%
+Nb. train im.: 38 
+Nb. test im.: 18
+Error in train: 0%
+Error in test: 0%
+Nb. train im.: 123 
+Nb. test im.: 63
+Error in train: 2%
+Error in test: 17%
+... ... ...
+Figure 3: Detection of potentially discriminated groups and conﬁrmation of blue-veiled images using a clustering and
+group-wise performance evaluation methodology. The generalization properties of a ResNet18 classiﬁer in cluster 2,i.e.
+for blue-veil images, are particularly lower than in the two other clusters.
+5.3 Measuring the effect of the sensitive variable
+Let’s check different models’ performances for blue-veiled images and other images. A simple 4-layer CNN, a VGG-16
+model, and a ResNet18 model were compared after being trained for 50 epochs. A total of 10 runs per conﬁguration
+were used to measure the models’ and learning algorithm’s stability. We also focused on the binary classiﬁcation
+between Rivers and Highways, which correspond to the two worst performing classes in the 10 class setting. This
+additionally forced us to train the classiﬁers with a more limited amount of blue-veiled images, making the problem
+close to what we can encounter in many industrial applications. The training and test sets indeed contained 3750 and
+1250 images, respectively, where only 123 and 63 images were blueish. As shown in Figures 3 and 4-(a), we can clearly
+observe that the error rate is considerably higher on blue-veiled images than on other images, thus demonstrating that
+an undesirable algorithmic bias was learned in the sense of the equality of errors.
+5.4 Bias mitigation
+Different strategies to mitigate the undesired bias on the classiﬁers accuracy were also compared. All techniques tested
+below are based on the Resnet18 architecture, as it is the one which performed best on blue-veil images (see Fig. 4-(a)).
+Note that we trained the models for 50 epochs by default, just like in the previous subsection. The initial parameters of
+the neural-networks were also randomly drawn, except in two cases that will be mentioned.
+We ﬁrst tested the re-weighting scheme proposed in [101]. The ResNet18 architecture was trained using a weighted
+loss, where the weights were chosen so that the disparate impact was equal to 1 (reweighted strategy). We also loaded
+the pre-trained ResNet18 architecture of Torchvision4 and trained its last layer on our EuroSAT data to use the generic
+transformed image representation of this pre-trained network. It is important to mention that a very large and generic
+ImageNet database was used for pre-training ( Pre-trained, No ﬁne tuning strategy). We alternatively ﬁne-tuned all
+layers of this pre-trained network to simultaneously optimize the transformed image representation and the prediction
+based on this representation, i.e. the parts 1 and 2 of the neural-network in Fig. 1 (Pre-trained, Fine tuning strategy). It
+is important to note that we only trained for 5 epochs instead of 50 when ﬁne-tuning the pre-trained neural-networks
+in order to avoid overﬁtting. Finally, we randomly drew the initial state of the neural network and trained all layers,
+but thoroughly distinguished the convergence for all images and for the group of blue-veiled images only. In this
+case, we stopped training the ResNet18 parameters when an over-ﬁtting phenomenon started being observed in the
+4https://pytorch.org/vision/stable/index.html
+11
+
+SOURCE arXiv:1911.06721 | PDF page 4
+Table 1: Overview of considered remote sensing datasets.
+Name year Source Size Classes Image size Resolution Problem
+BigEarthNet 2019 Sentinel-2 590k 43 120x120* 10–60 m multi-label
+EuroSAT 2019 Sentinel-2 27k 10 64x64 10 m multi-class
+RESISC–45 2017 aerial 31.5k 45 256x256 0.2–60+ m multi-class
+So2Sat 2019 Sentinel-1/2 376k 17 32x32 10 m multi-class
+UC Merced 2010 aerial 2.1k 21 256x256 0.3 m multi-class
+*Image size varies in dependence of resolution from 120x120 to 60x60 to 20x20.
+snow, clouds or cloud shadows. The only available public baseline metrics include precision and
+recall values of 69.93% and 77.1%, respectively, for using a shallow CNN on a reduced dataset,
+after removing the snow and cloud affected samples.
+EuroSA T(Helber et al., 2019) is another recently published dataset containing 27,000 images from
+Sentinel-2 satellites. All 13 frequency bands of the satellite are included. Each image covers an area
+of 640× 640 meters and is assigned to one of 10 LULC classes, with 2000 to 3000 images per class.
+Because the classes are quite distinctive, very high accuracies can be achieved when using the entire
+dataset for training.
+NWPU RESISC–45 (Cheng et al., 2017) dataset is an aerial dataset consisting of 31,500 RGB
+images divided into 45 scene classes. Each class includes 700 images with a size of 256 × 256
+pixels. This is the only dataset with varying spatial resolution ranging from 20 cm to more than 30
+meters. The data covers a wide range of countries and biomes. During the construction, the authors
+paid special attention to have classes with high same-class diversity and between-class similarity to
+make it more challenging.
+So2Sat LCZ-42 (Zhu et al., 2018) is a dataset consisting of co-registered SAR and multi-spectral
+320× 320 m image patches acquired by the Sentinel-1 and Sentinel-2 remote sensing satellites,
+and the corresponding local climate zones (LCZ) (Stewart & Oke, 2012) labels. The dataset is
+distributed over 42 cities across different continents and cultural regions of the world. This is another
+challenging dataset and it is intended for learning features to distinguish various urban zones. The
+challenge of this dataset is the relatively small image size (32×32) and the relatively high inter-class
+visual similarity.
+UC Merced Land-Use Dataset (Yang & Newsam, 2010) is a high-resolution (30 cm per pixel)
+dataset that was extracted from aerial imagery from the United States Geological Survey (USGS)
+National Map over multiple regions in the United States. The 256 × 256 RGB images cover 21
+land-use classes, with 100 images per class. This is a relatively small datasets that has been widely
+benchmarked for remote sensing scene classiﬁcation task since 2010 and for which nearly perfect
+accuracy can be achieved with modern convolutional neural networks (Castelluccio et al., 2015;
+Marmanis et al., 2016; Nogueira et al., 2017).
+3.2 R ELEASE OF STANDARDIZED DATASETS
+To simplify access to the data and its usage, we imported and published these datasets in Tensorﬂow
+Datasets (TFDS)4.
+For reproducability and a common evaluation framework, standard train, validation, and test splits
+using the 60%, 20%, and 20% ratios, respectively, were generated for all datasets except So2Sat.
+For the So2Sat dataset, the source already provides train and validation splits. To generate the test
+split, the original upstream validation is separated into validation and test splits with the 25% and
+75% ratios, respectively.
+4Published at https://www.tensorflow.org/datasets
+4

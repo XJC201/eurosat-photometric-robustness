@@ -1,0 +1,15 @@
+{
+  "split": "test",
+  "n_images": 5400,
+  "protocol_hash": "fbdeeb5971d77df84beac340ddc54b4bef286aac5bc2bb4a40166e9796ed0e21",
+  "environment": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "python": "3.14.6",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "mps_available": true,
+    "cuda_available": false
+  },
+  "warnings": []
+}

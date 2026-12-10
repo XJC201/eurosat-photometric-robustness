@@ -1,0 +1,31 @@
+{
+  "font_sizes_and_margins_unchanged": true,
+  "total_hours": 42,
+  "hours_by_stage": [
+    14,
+    11,
+    9,
+    8
+  ],
+  "documents": {
+    "EuroSAT_Project_Proposal": {
+      "pages": 5,
+      "changed_pages": [
+        2,
+        4
+      ],
+      "all_other_pages_pixel_identical_to_reviewed_version": true,
+      "bytes": 236748,
+      "sha256": "9f8186de0ce3d1244a97c783a0c9f69dfc0277275730bf4f9c5eb5fe18da6eff"
+    },
+    "EuroSAT_Detailed_Research_Framework_CN": {
+      "pages": 7,
+      "changed_pages": [
+        6
+      ],
+      "all_other_pages_pixel_identical_to_reviewed_version": true,
+      "bytes": 385580,
+      "sha256": "f6b1269aeb7ce7a3fcf6fefb9e5010dbec341974f4494a7a7dc7152a665cad9f"
+    }
+  }
+}

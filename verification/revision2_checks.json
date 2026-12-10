@@ -1,0 +1,41 @@
+{
+  "revision": 2,
+  "implementation_files": [
+    "scripts/build_final_report.py",
+    "scripts/analyze.py"
+  ],
+  "A_layout_items_passed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "B_content_items_passed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pages": 4,
+  "overfull_warnings": 0,
+  "underfull_warnings_disclosed": 2,
+  "all_15_reference_entries_byte_identical": true,
+  "all_87_existing_numeric_records_identical": true,
+  "eight_new_statistics_from_saved_predictions": true,
+  "csv_and_summary_hash_comparison": "verification/revision2_result_hashes.json",
+  "csv_and_summary_files_unchanged": 21,
+  "all_protected_nonfigure_files_and_checkpoints_unchanged": 43,
+  "training_or_inference_executed": false,
+  "calculation_functions_AST_unchanged": true,
+  "plot_font": "Times New Roman.ttf",
+  "mathtext_fontset": "stix",
+  "six_regenerated_figures_white_background": true,
+  "heatmap_annotation_cells_checked": 160,
+  "negative_zero_annotations": 0,
+  "transformation_example_source_record": "verification/transformation_examples_sources.json",
+  "all_four_pdf_pages_visually_checked": true,
+  "protocol_tests_passed": 5,
+  "readme_unchanged": true
+}

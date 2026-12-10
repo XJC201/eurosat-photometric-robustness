@@ -1,0 +1,137 @@
+Effects of Brightness and Color Augmentation on<br/>Satellite Image Classification Robustness
+
+DATASCI 507 - Individual Python Project Proposal
+
+1. Overview
+
+This project asks whether training-time brightness and saturation augmentation improves the robustness of satellite-image classification, which land-cover classes benefit, and whether robustness gains reduce clean-image accuracy. It uses EuroSAT RGB [1], the pinned Hugging Face dataset [2], and the ImageNet-pretrained ResNet-18 [4] weights from Hugging Face [3], with a ten-class output.
+
+Brightness is motivated by illumination variability: REOBench links changes in sun angle to radiometric instability [5]. Saturation provides a simple, reproducible probe of chromatic dependence. It is not a physical simulation of haze or sensor changes. These two controlled transformations allow a feasible experiment separating sensitivity, class differences, and clean-versus-transformed trade-offs.
+
+<b>RQ1:</b> How does performance vary with brightness and saturation?<br/><b>RQ2:</b> Which land-cover classes are most sensitive?<br/><b>RQ3:</b> Does augmentation improve performance within and beyond its training ranges, and at what clean-accuracy cost? Improvement is a hypothesis; null or negative results remain informative.
+
+<b>Expected insight:</b> I expect the class-level sensitivity curves to show whether photometric augmentation improves robustness beyond its training range or mainly shifts errors among land-cover classes.
+
+2. Prior Work
+
+<b>Classification and representations.</b> Helber et al. reported 98.57% overall accuracy in their EuroSAT benchmark [1]. Their split differs from ours, so we treat this as context rather than a target. ResNet [4] enables transfer learning. SatMAE [6] uses temporal and multispectral masked pretraining, while RemoteCLIP [7] learns remote-sensing vision-language representations. These advances motivate studying reliability alongside accuracy; retraining foundation models is outside this project.
+
+<b>Robustness and augmentation.</b> Mei et al. survey and benchmark natural and adversarial robustness in remote-sensing classification and detection [8]. REOBench evaluates Earth-observation foundation models across six tasks and twelve corruptions [5]. Common-corruption benchmarks [9] separate clean accuracy from robustness, and AugMix [10] motivates training-time augmentation. These works establish relevant evaluation approaches without determining the outcome of this narrower RGB classification experiment.
+
+<b>Contrary evidence and method choice.</b> Willbo et al. found EO segmentation networks generally more sensitive to texture than color distortions [11]. This cautions against assuming a large color-augmentation benefit in classification. Shortcut learning [12] motivates sensitivity tests but cannot be diagnosed from one accuracy drop. Candidate approaches include photometric augmentation, richer mixed augmentation, input color normalization, multispectral inputs, and domain-specific pretraining. I select two photometric operations with one fixed backbone to isolate the training intervention within a course-scale budget. The contribution is a reproducible class-level comparison of clean accuracy and robustness within and beyond the training ranges.
+
+3. Preliminary Results
+
+3.1 Data understanding and challenges
+
+The Hugging Face mirror [2] follows the Google Research split definitions associated with Neumann et al. [13]: 16,200 train, 5,400 validation, and 5,400 test images. All 21,600 downloaded train/validation images decoded as 64 x 64 RGB, with no missing labels/images, repeated IDs, or exact pixel duplicates within or between these splits. Train classes range from 1,195 (Pasture) to 1,863 (Residential). Test images remain undownloaded and unevaluated.
+
+<b>Potential challenges:</b> upsampling to 224 x 224 adds no spatial information; JPEG artifacts, high-brightness clipping, near-duplicates, spatial dependence, and local compute constraints may affect interpretation. Exact-hash checks do not exclude spatial or near-duplicate leakage. Test overlap will be audited before final evaluation.
+
+3.2 Executed RGB and CNN pilots
+
+The existing RGB baseline used 30 mean/standard-deviation features, training-only StandardScaler, and L2 multinomial logistic regression (C=1, seed 507). On all 5,400 validation images, accuracy was 71.54% and macro-F1 0.701; brightness 0.5 reduced accuracy to 21.59%, and grayscale to 34.48%.
+
+A plain ResNet-18 pilot fully fine-tuned the HF weights for two epochs on 2,000 train images (200/class), using 1,000 validation images (100/class). Subset seeds were 507/508; training seed was 507. The selected epoch was 2, with clean accuracy <b>94.00%</b> and macro-F1 <b>0.940</b>. Its training and validation sizes differ from the RGB baseline; this pilot does not measure augmentation benefit.
+
+On this 1,000-image validation subset after two training epochs, accuracy was 31.5% at brightness 0.5 versus 93.9% at 1.25, and 46.7% at saturation 0 versus 93.8% at 1.5. Dimming and desaturation were substantially more damaging than brightening and increased saturation.
+
+Epoch | Training time | Validation time | Clean accuracy | Peak RSS
+
+1 | 70.1 s | 14.7 s | 93.80% | 2.15 GiB
+
+2 | 71.2 s | 14.9 s | 94.00% | 2.25 GiB
+
+Pilot hardware: Apple M5 CPU, four threads, batch 32, FP32. Peak RSS includes data and allocations. Post-warm-up steps averaged 0.586 s (partial) and 1.093 s (full); full tuning is feasible. Convolution/backpropagation at 224 x 224 dominates compute. Compute plan: the CPU pilot projects 13.3 hours for six ten-epoch runs plus final validation/test evaluation. MPS, unavailable in the pilot's execution environment, is available on the local machine: measured training/validation throughput from a 200/200-image, one-epoch smoke pair gives a rough linear estimate of 2.5 hours. Plan all six runs on MPS with overnight contingency; setup, I/O, analysis, and sustained thermal effects are not included.
+
+<b>Figure 1.</b> (a) Stacked counts for the 16,200 train and 5,400 validation images. (b) ResNet-18 plain pilot sensitivity, using 2,000 training and 1,000 validation images. Transformations are applied separately; factor 1 is unchanged. These are validation results, not final test results or evidence of augmentation benefit.
+
+4. Project Deliverables and Experimental Plan
+
+4.1 Fixed model and paired training
+
+Use the pinned HF dataset [2] and pretrained model [3]. Replace the final layer with ten outputs and fully fine-tune all parameters in both regimes. All pretrained tensors are strictly loaded before replacing the classifier. Full fine-tuning permits low-level feature adaptation under both training regimes.
+
+Both regimes use cross-entropy, Adam (initial learning rate 0.0001), batch 32, at most ten epochs, and checkpoint selection by clean validation macro-F1. Apply photometric changes at native resolution, resize bilinearly to 224 x 224, then apply the same ImageNet normalization. No geometric augmentation is used. For each seed (507, 508, 509), pair initialization, training order, and budget; use a separate seed-only sample-order generator and derive augmentation factors from (seed, epoch, image index).
+
+The plain regime uses no photometric change; the augmented regime samples brightness from U[0.75, 1.25] and then saturation from U[0.5, 1.5] for each training image.
+
+A shared Pillow function implements brightness then saturation in training and evaluation, avoiding operation-order differences. In the full-tuning design BatchNorm statistics update during training and remain fixed during evaluation. If a separate freezing ablation is later attempted, frozen blocks must be reset to eval after model.train().
+
+4.2 Evaluation and uncertainty
+
+Group | Separate brightness factors | Separate saturation factors
+
+Clean | 1 (unchanged) | 1 (unchanged)
+
+In-range boundaries | 0.75, 1.25 | 0.5, 1.5
+
+Out-of-range | 0.5, 1.5 | 0, 2.0
+
+Evaluate all nine conditions on the same held-out images. Report accuracy, macro-F1, per-class recall, and paired augmented-minus-plain differences. Present clean accuracy, the four-condition in-range mean, and the four-condition out-of-range mean separately; the eight-condition mean is secondary. Boundary conditions test whether gains hold at the edge of the training range. We weight conditions equally because real-world frequencies are unknown.
+
+For each group, report seed results and mean +/- standard deviation. Use 2,000 paired image-ID bootstrap replicates and percentile 95% intervals for the mean accuracy difference: retain both regimes, all conditions, and the three fixed seeds for each sampled ID, average within group and across seeds, then difference. The interval conditions on fitted models; seed variation is reported separately. Spatial dependence may make image-ID intervals optimistic. Keep checkpoints and protocol fixed before test evaluation.
+
+For brightened images, report channel fractions with raw x*b > 255 and newly clipped channels (x < 255 and x*b > 255), by class. Counting output values equal to 255 alone confounds existing saturation and rounding. Clipping rates show how much information brightening removes, which helps interpret losses at factor 1.5.
+
+<b>Optional extensions, not core commitments:</b> brightness-only and saturation-only ablations (six additional runs). Risser et al. describe blue-veiled EuroSAT images [14]; a training-fitted HSV candidate-group analysis would require manual validation and a frozen rule before test use. This analysis is exploratory.
+
+4.3 Sub-goals and successful outputs
+
+<b>SG1 - Data audit and RGB baseline:</b> completed; retain counts, hashes, code, and measured outputs.<br/><b>SG2 - CNN feasibility:</b> completed at pilot scale; save subset IDs, weights provenance, epoch metrics, resource measurements, and pilot predictions.<br/><b>SG3 - Controlled training:</b> train six full-data CNNs (two regimes x three seeds), preserving paired settings.<br/><b>SG4 - Evaluation:</b> generate nine-condition results, separate range-group summaries, paired intervals, class heatmaps, confusion matrices, and clipping rates.<br/><b>SG5 - Reproducibility and report:</b> publish an executable GitHub repository with dependencies, configurations, README, seeds, dataset/model revisions, and results; submit a 2-5 page IEEE-format PDF plus a TXT containing the repository URL.
+
+4.4 Course tools, GenAI, and limitations
+
+Course connections are explicit: OOP/iterators/assertions (Weeks 3-4) support Dataset and audits; perf_counter (Week 4-2) measures runtime; NumPy sampling with replacement (Week 5-2) supports bootstrap; scikit-learn (Week 6) supports the baseline; Pandas groupby/pivot and Matplotlib/Seaborn (Weeks 8-9) produce result tables and heatmaps; gradients/optimization and validation/augmentation regularization (Weeks 11-1/11-2) support training; CNNs, DataLoader, image transforms, and pretrained models (Weeks 11-2/12-2) support the pipeline. ResNet-specific and robustness methods are project extensions.
+
+I set the research direction and made the final decisions on the experimental pipeline, literature selection, analysis plan, and timeline. GenAI tools served as assistants under my supervision: Codex helped with topic refinement, literature lookup, preliminary  code drafting, pilot execution, and manuscript drafting; Claude reviewed the proposal, recommended literature, and drafted and cloud-verified the final-experiment scripts. I have reviewed the code, pilot outputs, citations, and manuscript, and will repeat these checks before the final submission, following course policy and U-M guidance [15].
+
+Conclusions will be limited to controlled RGB transformations. Severe clipping/grayscale can remove useful information; random patch splits cannot establish geographic transfer, and spatial dependence can narrow image-level bootstrap intervals. Null results are valid. The core combined-augmentation design does not attribute benefits to either operation individually.
+
+5. Timeline
+
+The 42-hour budget spans the Nov. 10 release to the Dec. 10 deadline; Weeks 1–2 cover completed proposal-stage work.
+
+Stage and dates (2026) | Milestone | Hours
+
+Weeks 1–2: Nov. 10–24 | Topic, data audit, RGB baseline, verified literature, CNN pilot and script verification, proposal submission (SG1–SG2, completed) | 14
+
+Week 3: Nov. 25–Dec. 1 | SG3: six paired MPS runs; validation analysis; freeze protocol (Thanksgiving buffer) | 11
+
+Week 4: Dec. 2–6 | SG4: single test evaluation, intervals, class heatmaps, clipping; draft Method and Results | 9
+
+Week 5: Dec. 7–10 | SG5: Introduction, Abstract, Conclusion; IEEE formatting; repository verification; submit by Dec. 10 | 8
+
+Proposal deadline: Nov. 24, 23:59. Completed refers to SG1–SG2 preparation.
+
+References
+
+[1] P. Helber, B. Bischke, A. Dengel, and D. Borth, "EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification," <i>IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.</i>, vol. 12, no. 7, pp. 2217-2226, 2019. <link href="https://doi.org/10.1109/JSTARS.2019.2918242" color="#245f82">doi:10.1109/JSTARS.2019.2918242</link>.
+
+[2] PyTorch Image Models, 2024, "timm/eurosat-rgb," <i>Hugging Face dataset card</i>, revision b4e28552cd5f3932b6abc37eb20d3e84901ad728. Accessed Nov. 23, 2026. <link href="https://huggingface.co/datasets/timm/eurosat-rgb" color="#245f82">https://huggingface.co/datasets/timm/eurosat-rgb</link>.
+
+[3] PyTorch Image Models, 2025, "timm/resnet18.tv_in1k," <i>Hugging Face model card</i>, revision bbd144b3e5565108aad885f145491d11bc6ce807. Accessed Nov. 23, 2026. <link href="https://huggingface.co/timm/resnet18.tv_in1k" color="#245f82">https://huggingface.co/timm/resnet18.tv_in1k</link>.
+
+[4] K. He, X. Zhang, S. Ren, and J. Sun, "Deep Residual Learning for Image Recognition," in <i>Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)</i>, 2016, pp. 770-778. <link href="https://doi.org/10.1109/CVPR.2016.90" color="#245f82">doi:10.1109/CVPR.2016.90</link>.
+
+[5] X. Li, Y. Tao, S. Zhang, S. Liu, Z. Xiong, C. Luo, L. Liu, M. Pechenizkiy, X. X. Zhu, and T. Huang, "REOBench: Benchmarking Robustness of Earth Observation Foundation Models," in <i>Adv. Neural Inf. Process. Syst. (NeurIPS)</i>, 2025. <link href="https://arxiv.org/abs/2505.16793" color="#245f82">arXiv:2505.16793</link>.
+
+[6] Y. Cong, S. Khanna, C. Meng, P. Liu, E. Rozi, Y. He, M. Burke, D. B. Lobell, and S. Ermon, "SatMAE: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery," in <i>Adv. Neural Inf. Process. Syst.</i>, vol. 35, 2022, pp. 197-211. <link href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract-Conference.html" color="#245f82">https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract-Conference.html</link>.
+
+[7] F. Liu, D. Chen, Z. Guan, X. Zhou, J. Zhu, Q. Ye, L. Fu, and J. Zhou, "RemoteCLIP: A Vision Language Foundation Model for Remote Sensing," <i>IEEE Trans. Geosci. Remote Sens.</i>, vol. 62, Art. no. 5622216, 2024. <link href="https://doi.org/10.1109/TGRS.2024.3390838" color="#245f82">doi:10.1109/TGRS.2024.3390838</link>.
+
+[8] S. Mei, J. Lian, X. Wang, Y. Su, M. Ma, and L.-P. Chau, "A Comprehensive Study on the Robustness of Deep Learning-Based Image Classification and Object Detection in Remote Sensing: Surveying and Benchmarking," <i>J. Remote Sens.</i>, vol. 4, Art. no. 0219, 2024. <link href="https://doi.org/10.34133/remotesensing.0219" color="#245f82">doi:10.34133/remotesensing.0219</link>.
+
+[9] D. Hendrycks and T. Dietterich, "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations," in <i>Proc. Int. Conf. Learn. Represent. (ICLR)</i>, 2019. <link href="https://arxiv.org/abs/1903.12261" color="#245f82">arXiv:1903.12261</link>.
+
+[10] D. Hendrycks, N. Mu, E. D. Cubuk, B. Zoph, J. Gilmer, and B. Lakshminarayanan, "AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty," in <i>Proc. Int. Conf. Learn. Represent. (ICLR)</i>, 2020. <link href="https://arxiv.org/abs/1912.02781" color="#245f82">arXiv:1912.02781</link>.
+
+[11] M. Willbo, A. Pirinen, J. Martinsson, E. Listo Zec, O. Mogren, and M. Nilsson, "Impacts of Color and Texture Distortions on Earth Observation Data in Deep Learning," <i>arXiv preprint <link href="https://arxiv.org/abs/2403.04385" color="#245f82">arXiv:2403.04385</link></i>, 2024.
+
+[12] R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann, "Shortcut learning in deep neural networks," <i>Nature Mach. Intell.</i>, vol. 2, no. 11, pp. 665-673, 2020. <link href="https://doi.org/10.1038/s42256-020-00257-z" color="#245f82">doi:10.1038/s42256-020-00257-z</link>.
+
+[13] M. Neumann, A. S. Pinto, X. Zhai, and N. Houlsby, "In-domain representation learning for remote sensing," <i>arXiv preprint <link href="https://arxiv.org/abs/1911.06721" color="#245f82">arXiv:1911.06721</link></i>, 2019.
+
+[14] L. Risser, A. Picard, L. Hervier, and J.-M. Loubes, "A survey of Identification and mitigation of Machine Learning algorithmic biases in Image Analysis," <i>arXiv preprint <link href="https://arxiv.org/abs/2210.04491" color="#245f82">arXiv:2210.04491</link></i>, 2022.
+
+[15] University of Michigan, "U-M Guidance for Students," <i>U-M Generative AI</i>. Accessed Nov. 23, 2026. <link href="https://genai.umich.edu/resources/students" color="#245f82">https://genai.umich.edu/resources/students</link>.

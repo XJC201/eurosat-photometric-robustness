@@ -1,0 +1,27 @@
+{
+  "task": "B",
+  "protocol_tests_passed": 5,
+  "local_path_matches": 0,
+  "candidate_file_count": 128,
+  "unexpected_root_files": [],
+  "legacy_root_notes_retained_per_B4": [
+    "README_CN.txt",
+    "REPRODUCE.txt",
+    "EXPERIMENT_CN.md"
+  ],
+  "formal_prediction_archive_bytes": {
+    "analysis/final/predictions_validation.csv.gz": 1346163,
+    "analysis/final/predictions_test.csv.gz": 1346845
+  },
+  "scientific_outputs_and_checkpoints_unchanged": true,
+  "no_github_push": true,
+  "tasks_completed": [
+    "A",
+    "B",
+    "C"
+  ],
+  "review_archive": "deliverables/EuroSAT_Final_Review_20261205_revision6.zip",
+  "delivery_notes": "final_report_handoff/DELIVERY_NOTES.md",
+  "revision": 6,
+  "clean_clone_readme_commands_passed": 4
+}

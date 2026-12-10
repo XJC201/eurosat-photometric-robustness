@@ -1,0 +1,769 @@
+{
+  "rounding": "Existing percentages and percentage points: two decimals; macro-F1: three decimals; new pooled prediction-collapse percentages: one decimal. Deltas are computed before rounding.",
+  "generated_values": {
+    "CleanPlain": {
+      "value": 97.90123456790124,
+      "rendered": "97.90",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, plain_mean * 100"
+    },
+    "CleanPlainSD": {
+      "value": 0.021383343303309998,
+      "rendered": "0.02",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, plain_sd * 100"
+    },
+    "CleanAug": {
+      "value": 97.71604938271604,
+      "rendered": "97.72",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, augmented_mean * 100"
+    },
+    "CleanAugSD": {
+      "value": 0.18549357038662,
+      "rendered": "0.19",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, augmented_sd * 100"
+    },
+    "CleanDiff": {
+      "value": -0.18518518518518,
+      "rendered": "-0.19",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, difference_mean * 100"
+    },
+    "CleanLow": {
+      "value": -0.40123456790123,
+      "rendered": "-0.40",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, bootstrap_ci_low * 100"
+    },
+    "CleanHigh": {
+      "value": 0.04336419753086,
+      "rendered": "0.04",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Clean, bootstrap_ci_high * 100"
+    },
+    "InPlain": {
+      "value": 90.83641975308645,
+      "rendered": "90.84",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), plain_mean * 100"
+    },
+    "InPlainSD": {
+      "value": 0.5030840528612,
+      "rendered": "0.50",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), plain_sd * 100"
+    },
+    "InAug": {
+      "value": 97.43055555555557,
+      "rendered": "97.43",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), augmented_mean * 100"
+    },
+    "InAugSD": {
+      "value": 0.31183915035276,
+      "rendered": "0.31",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), augmented_sd * 100"
+    },
+    "InDiff": {
+      "value": 6.59413580246913,
+      "rendered": "6.59",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), difference_mean * 100"
+    },
+    "InLow": {
+      "value": 6.2653549382716,
+      "rendered": "6.27",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), bootstrap_ci_low * 100"
+    },
+    "InHigh": {
+      "value": 6.92133487654321,
+      "rendered": "6.92",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "In-range mean (4), bootstrap_ci_high * 100"
+    },
+    "OutPlain": {
+      "value": 73.21296296296296,
+      "rendered": "73.21",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), plain_mean * 100"
+    },
+    "OutPlainSD": {
+      "value": 0.9857632841613401,
+      "rendered": "0.99",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), plain_sd * 100"
+    },
+    "OutAug": {
+      "value": 91.99074074074072,
+      "rendered": "91.99",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), augmented_mean * 100"
+    },
+    "OutAugSD": {
+      "value": 1.8567527741187,
+      "rendered": "1.86",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), augmented_sd * 100"
+    },
+    "OutDiff": {
+      "value": 18.77777777777777,
+      "rendered": "18.78",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), difference_mean * 100"
+    },
+    "OutLow": {
+      "value": 18.34409722222222,
+      "rendered": "18.34",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), bootstrap_ci_low * 100"
+    },
+    "OutHigh": {
+      "value": 19.24236111111111,
+      "rendered": "19.24",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Out-of-range mean (4), bootstrap_ci_high * 100"
+    },
+    "AllPlain": {
+      "value": 82.0246913580247,
+      "rendered": "82.02",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, plain_mean * 100"
+    },
+    "AllPlainSD": {
+      "value": 0.65515938890795,
+      "rendered": "0.66",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, plain_sd * 100"
+    },
+    "AllAug": {
+      "value": 94.71064814814815,
+      "rendered": "94.71",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, augmented_mean * 100"
+    },
+    "AllAugSD": {
+      "value": 0.9268542799760899,
+      "rendered": "0.93",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, augmented_sd * 100"
+    },
+    "AllDiff": {
+      "value": 12.68595679012345,
+      "rendered": "12.69",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, difference_mean * 100"
+    },
+    "AllLow": {
+      "value": 12.343344907407399,
+      "rendered": "12.34",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, bootstrap_ci_low * 100"
+    },
+    "AllHigh": {
+      "value": 13.040914351851852,
+      "rendered": "13.04",
+      "source": "analysis/final/test/headline.csv",
+      "calculation": "Eight-condition mean, bootstrap_ci_high * 100"
+    },
+    "PlainDark": {
+      "value": 65.0,
+      "rendered": "65.00",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: plain/brightness_0.5, *100"
+    },
+    "PlainBright": {
+      "value": 90.69135802469135,
+      "rendered": "90.69",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: plain/brightness_1.5, *100"
+    },
+    "PlainGray": {
+      "value": 44.70987654320987,
+      "rendered": "44.71",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: plain/saturation_0, *100"
+    },
+    "PlainVivid": {
+      "value": 92.45061728395062,
+      "rendered": "92.45",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: plain/saturation_2, *100"
+    },
+    "PlainCleanF": {
+      "value": 0.9784505731630196,
+      "rendered": "0.978",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean macro-F1 across seeds: plain/clean"
+    },
+    "PlainGrayF": {
+      "value": 0.41028994789889434,
+      "rendered": "0.410",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean macro-F1 across seeds: plain/saturation_0"
+    },
+    "AugDark": {
+      "value": 93.08024691358024,
+      "rendered": "93.08",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: augmented/brightness_0.5, *100"
+    },
+    "AugBright": {
+      "value": 95.74691358024691,
+      "rendered": "95.75",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: augmented/brightness_1.5, *100"
+    },
+    "AugGray": {
+      "value": 81.75925925925925,
+      "rendered": "81.76",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: augmented/saturation_0, *100"
+    },
+    "AugVivid": {
+      "value": 97.37654320987656,
+      "rendered": "97.38",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean accuracy across seeds: augmented/saturation_2, *100"
+    },
+    "AugCleanF": {
+      "value": 0.9768375089866966,
+      "rendered": "0.977",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean macro-F1 across seeds: augmented/clean"
+    },
+    "AugGrayF": {
+      "value": 0.811769328632561,
+      "rendered": "0.812",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "mean macro-F1 across seeds: augmented/saturation_0"
+    },
+    "PlainResidential": {
+      "value": -32.48345367027677,
+      "rendered": "-32.48",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: plain/Residential, *100"
+    },
+    "PlainCrop": {
+      "value": -27.16078066914498,
+      "rendered": "-27.16",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: plain/PermanentCrop, *100"
+    },
+    "PlainForest": {
+      "value": -24.958881578947366,
+      "rendered": "-24.96",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: plain/Forest, *100"
+    },
+    "PlainSeaLake": {
+      "value": 0.342090859332235,
+      "rendered": "0.34",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: plain/SeaLake, *100"
+    },
+    "AugResidential": {
+      "value": -3.48977135980746,
+      "rendered": "-3.49",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: augmented/Residential, *100"
+    },
+    "AugCrop": {
+      "value": -7.427199504337045,
+      "rendered": "-7.43",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: augmented/PermanentCrop, *100"
+    },
+    "AugForest": {
+      "value": -7.1134868421052575,
+      "rendered": "-7.11",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: augmented/Forest, *100"
+    },
+    "AugSeaLake": {
+      "value": -0.21209633278598747,
+      "rendered": "-0.21",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "mean recall change over eight conditions: augmented/SeaLake, *100"
+    },
+    "ResidentialGrayDrop": {
+      "value": -97.65342960288808,
+      "rendered": "-97.65",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "plain/Residential/saturation_0 *100"
+    },
+    "PastureGrayDrop": {
+      "value": -94.27609427609428,
+      "rendered": "-94.28",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "plain/Pasture/saturation_0 *100"
+    },
+    "ResidentialDarkDrop": {
+      "value": -77.01564380264742,
+      "rendered": "-77.02",
+      "source": "analysis/final/test/recall_change.csv",
+      "calculation": "plain/Residential/brightness_0.5 *100"
+    },
+    "ClipAllMild": {
+      "value": 1.7261390215084798,
+      "rendered": "1.73",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.25, label=all, newly_over_range_fraction *100"
+    },
+    "ClipIndustrialMild": {
+      "value": 7.06406198020625,
+      "rendered": "7.06",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.25, label=4, newly_over_range_fraction *100"
+    },
+    "ClipAnnualMild": {
+      "value": 3.98784867869127,
+      "rendered": "3.99",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.25, label=0, newly_over_range_fraction *100"
+    },
+    "ClipAllStrong": {
+      "value": 4.91216061439043,
+      "rendered": "4.91",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.5, label=all, newly_over_range_fraction *100"
+    },
+    "ClipIndustrialStrong": {
+      "value": 14.7145974977129,
+      "rendered": "14.71",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.5, label=4, newly_over_range_fraction *100"
+    },
+    "ClipAnnualStrong": {
+      "value": 12.83604837370665,
+      "rendered": "12.84",
+      "source": "analysis/final/clipping_test.csv",
+      "calculation": "brightness=1.5, label=0, newly_over_range_fraction *100"
+    },
+    "Aug507Epoch": {
+      "value": 4,
+      "rendered": "4",
+      "source": "analysis/final/runs/augmented_seed507.json",
+      "calculation": "direct"
+    },
+    "Aug508Epoch": {
+      "value": 5,
+      "rendered": "5",
+      "source": "analysis/final/runs/augmented_seed508.json",
+      "calculation": "direct"
+    },
+    "Aug509Epoch": {
+      "value": 8,
+      "rendered": "8",
+      "source": "analysis/final/runs/augmented_seed509.json",
+      "calculation": "direct"
+    },
+    "Plain507Epoch": {
+      "value": 10,
+      "rendered": "10",
+      "source": "analysis/final/runs/plain_seed507.json",
+      "calculation": "direct"
+    },
+    "Plain508Epoch": {
+      "value": 9,
+      "rendered": "9",
+      "source": "analysis/final/runs/plain_seed508.json",
+      "calculation": "direct"
+    },
+    "Plain509Epoch": {
+      "value": 4,
+      "rendered": "4",
+      "source": "analysis/final/runs/plain_seed509.json",
+      "calculation": "direct"
+    },
+    "TrainingHours": {
+      "value": 2.5819243149652418,
+      "rendered": "2.58",
+      "source": "analysis/final/runs/*.json",
+      "calculation": "sum(total_seconds)/3600, includes per-epoch validation"
+    },
+    "ValMin": {
+      "value": 97.66666666666667,
+      "rendered": "97.67",
+      "source": "analysis/final/runs/*.json",
+      "calculation": "min selected validation accuracy *100"
+    },
+    "ValMax": {
+      "value": 98.11111111111111,
+      "rendered": "98.11",
+      "source": "analysis/final/runs/*.json",
+      "calculation": "max selected validation accuracy *100"
+    },
+    "NTest": {
+      "value": 5400,
+      "rendered": "5,400",
+      "source": "analysis/final/test_overlap_audit.json",
+      "calculation": "direct"
+    },
+    "NDropped": {
+      "value": 0,
+      "rendered": "0",
+      "source": "analysis/final/test_overlap_audit.json",
+      "calculation": "direct"
+    },
+    "IDOverlap": {
+      "value": 0,
+      "rendered": "0",
+      "source": "analysis/final/test_overlap_audit.json",
+      "calculation": "direct"
+    },
+    "PixelOverlap": {
+      "value": 0,
+      "rendered": "0",
+      "source": "analysis/final/test_overlap_audit.json",
+      "calculation": "direct"
+    },
+    "WithinDuplicates": {
+      "value": 0,
+      "rendered": "0",
+      "source": "analysis/final/test_overlap_audit.json",
+      "calculation": "direct"
+    },
+    "NTrain": {
+      "value": 16200,
+      "rendered": "16,200",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "direct"
+    },
+    "NVal": {
+      "value": 5400,
+      "rendered": "5,400",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "direct"
+    },
+    "NClasses": {
+      "value": 10,
+      "rendered": "10",
+      "source": "analysis/final/test/per_class_recall.csv",
+      "calculation": "direct"
+    },
+    "NConditions": {
+      "value": 9,
+      "rendered": "9",
+      "source": "analysis/final/test/metrics_by_condition.csv",
+      "calculation": "direct"
+    },
+    "BaselineClean": {
+      "value": 71.53703703703704,
+      "rendered": "71.54",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "pilot/clean/1 accuracy *100"
+    },
+    "BaselineDark": {
+      "value": 21.592592592592595,
+      "rendered": "21.59",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "pilot/brightness/0.5 accuracy *100"
+    },
+    "BaselineGray": {
+      "value": 34.48148148148148,
+      "rendered": "34.48",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "pilot/saturation/0 accuracy *100"
+    },
+    "BaselineF": {
+      "value": 0.7011595374590333,
+      "rendered": "0.701",
+      "source": "analysis/preliminary_results.json",
+      "calculation": "clean validation macro-F1"
+    },
+    "TorchVersion": {
+      "value": "2.15.0",
+      "rendered": "2.15.0",
+      "source": "analysis/final/runs/*.json",
+      "calculation": "direct"
+    },
+    "PythonVersion": {
+      "value": "3.14.6",
+      "rendered": "3.14.6",
+      "source": "analysis/final/runs/*.json",
+      "calculation": "direct"
+    },
+    "TrainEpochs": {
+      "value": "10",
+      "rendered": "10",
+      "source": "analysis/final/runs/*.json: protocol.max_epochs",
+      "calculation": "direct"
+    },
+    "TrainBatch": {
+      "value": "32",
+      "rendered": "32",
+      "source": "analysis/final/runs/*.json: protocol.batch_size",
+      "calculation": "direct"
+    },
+    "InputSize": {
+      "value": "224",
+      "rendered": "224",
+      "source": "analysis/cnn_pilot/results.json: input_size",
+      "calculation": "direct"
+    },
+    "BootstrapRepeats": {
+      "value": "2,000",
+      "rendered": "2,000",
+      "source": "analysis/final/runs/*.json: protocol.bootstrap_repeats",
+      "calculation": "direct"
+    },
+    "OutSeedMin": {
+      "value": 15.662037037037035,
+      "rendered": "15.66",
+      "source": "analysis/final/test/group_by_seed.csv",
+      "calculation": "minimum augmented-minus-plain out-of-range difference *100"
+    },
+    "OutSeedMax": {
+      "value": 20.504629629629623,
+      "rendered": "20.50",
+      "source": "analysis/final/test/group_by_seed.csv",
+      "calculation": "maximum augmented-minus-plain out-of-range difference *100"
+    },
+    "HerbTrueShare": {
+      "value": 10.61111111111111,
+      "rendered": "10.6",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * unique image IDs with true label HerbaceousVegetation / all unique image IDs",
+      "numerator": 573,
+      "denominator": 5400,
+      "aggregation": "one true label per unique image ID"
+    },
+    "PlainGrayHerb": {
+      "value": 57.9320987654321,
+      "rendered": "57.9",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted HerbaceousVegetation / all rows; plain/saturation_0, true class=all; pool three seeds",
+      "numerator": 9385,
+      "denominator": 16200,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "plain",
+      "condition": "saturation_0",
+      "true_class": null,
+      "predicted_class": "HerbaceousVegetation"
+    },
+    "PlainCleanHerb": {
+      "value": 11.061728395061728,
+      "rendered": "11.1",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted HerbaceousVegetation / all rows; plain/clean, true class=all; pool three seeds",
+      "numerator": 1792,
+      "denominator": 16200,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "plain",
+      "condition": "clean",
+      "true_class": null,
+      "predicted_class": "HerbaceousVegetation"
+    },
+    "AugGrayHerb": {
+      "value": 18.987654320987655,
+      "rendered": "19.0",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted HerbaceousVegetation / all rows; augmented/saturation_0, true class=all; pool three seeds",
+      "numerator": 3076,
+      "denominator": 16200,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "augmented",
+      "condition": "saturation_0",
+      "true_class": null,
+      "predicted_class": "HerbaceousVegetation"
+    },
+    "ResidentialGrayHerb": {
+      "value": 97.83393501805054,
+      "rendered": "97.8",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted HerbaceousVegetation / all rows; plain/saturation_0, true class=Residential; pool three seeds",
+      "numerator": 1626,
+      "denominator": 1662,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "plain",
+      "condition": "saturation_0",
+      "true_class": "Residential",
+      "predicted_class": "HerbaceousVegetation"
+    },
+    "PastureGrayHerb": {
+      "value": 94.10774410774411,
+      "rendered": "94.1",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted HerbaceousVegetation / all rows; plain/saturation_0, true class=Pasture; pool three seeds",
+      "numerator": 1118,
+      "denominator": 1188,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "plain",
+      "condition": "saturation_0",
+      "true_class": "Pasture",
+      "predicted_class": "HerbaceousVegetation"
+    },
+    "PlainDarkForestSea": {
+      "value": 66.44736842105263,
+      "rendered": "66.4",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted SeaLake / all rows; plain/brightness_0.5, true class=Forest; pool three seeds",
+      "numerator": 1212,
+      "denominator": 1824,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "plain",
+      "condition": "brightness_0.5",
+      "true_class": "Forest",
+      "predicted_class": "SeaLake"
+    },
+    "AugDarkForestSea": {
+      "value": 19.462719298245613,
+      "rendered": "19.5",
+      "source": "analysis/final/predictions_test.csv.gz",
+      "calculation": "100 * predicted SeaLake / all rows; augmented/brightness_0.5, true class=Forest; pool three seeds",
+      "numerator": 355,
+      "denominator": 1824,
+      "aggregation": "pooled prediction rows over all three seeds",
+      "seeds": [
+        507,
+        508,
+        509
+      ],
+      "regime": "augmented",
+      "condition": "brightness_0.5",
+      "true_class": "Forest",
+      "predicted_class": "SeaLake"
+    }
+  },
+  "protocol": {
+    "model": "timm/resnet18.tv_in1k",
+    "regime": "full_fine_tuning",
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "max_epochs": 10,
+    "seeds": [
+      507,
+      508,
+      509
+    ],
+    "geometric_augmentation": false,
+    "training_brightness": [
+      0.75,
+      1.25
+    ],
+    "training_saturation": [
+      0.5,
+      1.5
+    ],
+    "order": [
+      "brightness",
+      "saturation"
+    ],
+    "backend": "Pillow",
+    "brightness_tests": [
+      0.5,
+      0.75,
+      1.25,
+      1.5
+    ],
+    "saturation_tests": [
+      0.0,
+      0.5,
+      1.5,
+      2.0
+    ],
+    "in_range": [
+      [
+        "brightness",
+        0.75
+      ],
+      [
+        "brightness",
+        1.25
+      ],
+      [
+        "saturation",
+        0.5
+      ],
+      [
+        "saturation",
+        1.5
+      ]
+    ],
+    "out_of_range": [
+      [
+        "brightness",
+        0.5
+      ],
+      [
+        "brightness",
+        1.5
+      ],
+      [
+        "saturation",
+        0.0
+      ],
+      [
+        "saturation",
+        2.0
+      ]
+    ],
+    "bootstrap_repeats": 2000,
+    "bootstrap_level": 0.95,
+    "checkpoint_metric": "clean_validation_macro_f1"
+  },
+  "environment": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "python": "3.14.6",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "mps_available": true,
+    "cuda_available": false
+  },
+  "literature_numbers": {
+    "98.57 percent": "helber2019eurosat",
+    "six tasks and twelve corruptions": "li2025reobench",
+    "about 3 percent blue-veil images": "risser2022survey (Sections 5.1 and 5.3; supplied revision-4 wording)"
+  },
+  "source_sha256": {
+    "analysis/final/test/headline.csv": "722d6592d0711acb5229b5cab6cd1d7e0d077aae2c3894c3959bc0d7d1352305",
+    "analysis/final/test/metrics_by_condition.csv": "6cc477d0c132a69ce7e2c676ae31a63cb7b2af5be4ef293eb6e89dd8fdda6d6e",
+    "analysis/final/test/recall_change.csv": "faf01511c5d4ca90930b95dc35952a0b4a48947e19969d8ad0144280e1b27741",
+    "analysis/final/test/per_class_recall.csv": "53e096311871f9d39dcf537564b02f98642e4e2746a790d4a368f03b15e9b220",
+    "analysis/final/test/group_by_seed.csv": "0dfbbb8fb33bd6176a4539290087cced06472c92ba6023329130483482f91500",
+    "analysis/final/clipping_test.csv": "3c2bf075864f535b3a5594bf65ba015800df339187b2d0115c243591ecd862dd",
+    "analysis/final/test_overlap_audit.json": "09b164b567a4aa20ac8fc932d43839b97b12d32d53a54a6b8b87e62430270a4d",
+    "analysis/final/predictions_test.csv.gz": "4a23797aebbf6be9f626e945cabc39ed1d779d94aa138f839c7abb86c02c543e",
+    "analysis/final/runs/augmented_seed507.json": "df5fbc5ade5f4179a3011296773421865bfb51a88c674c2c5781856066c2b6c3",
+    "analysis/final/runs/augmented_seed508.json": "c36dd879c222ddfa12de45957baf2c8adf2c9870e310634e8b05d97417bad8ea",
+    "analysis/final/runs/augmented_seed509.json": "82ea533f2c381e336261f9b360e0fcf12811fac4a2bf4da74325c5983a9fd9ea",
+    "analysis/final/runs/plain_seed507.json": "feb84f5511a705cd5697a7bbfd4a10c6a3bf8ecfea37985eb9a75007095e0b5d",
+    "analysis/final/runs/plain_seed508.json": "92a46df99c96085a23960d334613e7f409519ad85818469ccb053749089ad700",
+    "analysis/final/runs/plain_seed509.json": "0c12b4c96fac2b79a560ddd9f6d474a6c026c1268bfa56b1bc13bae93624340f"
+  }
+}

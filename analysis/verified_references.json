@@ -1,0 +1,77 @@
+[
+  {
+    "number": 1,
+    "entry_html": "P. Helber, B. Bischke, A. Dengel, and D. Borth, \"EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification,\" <i>IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.</i>, vol. 12, no. 7, pp. 2217-2226, 2019.",
+    "url": "https://doi.org/10.1109/JSTARS.2019.2918242"
+  },
+  {
+    "number": 2,
+    "entry_html": "PyTorch Image Models, 2024, \"timm/eurosat-rgb,\" <i>Hugging Face dataset card</i>, revision b4e28552cd5f3932b6abc37eb20d3e84901ad728. Accessed Nov. 23, 2026.",
+    "url": "https://huggingface.co/datasets/timm/eurosat-rgb"
+  },
+  {
+    "number": 3,
+    "entry_html": "PyTorch Image Models, 2025, \"timm/resnet18.tv_in1k,\" <i>Hugging Face model card</i>, revision bbd144b3e5565108aad885f145491d11bc6ce807. Accessed Nov. 23, 2026.",
+    "url": "https://huggingface.co/timm/resnet18.tv_in1k"
+  },
+  {
+    "number": 4,
+    "entry_html": "K. He, X. Zhang, S. Ren, and J. Sun, \"Deep Residual Learning for Image Recognition,\" in <i>Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)</i>, 2016, pp. 770-778.",
+    "url": "https://doi.org/10.1109/CVPR.2016.90"
+  },
+  {
+    "number": 5,
+    "entry_html": "X. Li, Y. Tao, S. Zhang, S. Liu, Z. Xiong, C. Luo, L. Liu, M. Pechenizkiy, X. X. Zhu, and T. Huang, \"REOBench: Benchmarking Robustness of Earth Observation Foundation Models,\" in <i>Adv. Neural Inf. Process. Syst. (NeurIPS)</i>, 2025.",
+    "url": "https://arxiv.org/abs/2505.16793"
+  },
+  {
+    "number": 6,
+    "entry_html": "Y. Cong, S. Khanna, C. Meng, P. Liu, E. Rozi, Y. He, M. Burke, D. B. Lobell, and S. Ermon, \"SatMAE: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery,\" in <i>Adv. Neural Inf. Process. Syst.</i>, vol. 35, 2022, pp. 197-211.",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract-Conference.html"
+  },
+  {
+    "number": 7,
+    "entry_html": "F. Liu, D. Chen, Z. Guan, X. Zhou, J. Zhu, Q. Ye, L. Fu, and J. Zhou, \"RemoteCLIP: A Vision Language Foundation Model for Remote Sensing,\" <i>IEEE Trans. Geosci. Remote Sens.</i>, vol. 62, Art. no. 5622216, 2024.",
+    "url": "https://doi.org/10.1109/TGRS.2024.3390838"
+  },
+  {
+    "number": 8,
+    "entry_html": "S. Mei, J. Lian, X. Wang, Y. Su, M. Ma, and L.-P. Chau, \"A Comprehensive Study on the Robustness of Deep Learning-Based Image Classification and Object Detection in Remote Sensing: Surveying and Benchmarking,\" <i>J. Remote Sens.</i>, vol. 4, Art. no. 0219, 2024.",
+    "url": "https://doi.org/10.34133/remotesensing.0219"
+  },
+  {
+    "number": 9,
+    "entry_html": "D. Hendrycks and T. Dietterich, \"Benchmarking Neural Network Robustness to Common Corruptions and Perturbations,\" in <i>Proc. Int. Conf. Learn. Represent. (ICLR)</i>, 2019.",
+    "url": "https://arxiv.org/abs/1903.12261"
+  },
+  {
+    "number": 10,
+    "entry_html": "D. Hendrycks, N. Mu, E. D. Cubuk, B. Zoph, J. Gilmer, and B. Lakshminarayanan, \"AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty,\" in <i>Proc. Int. Conf. Learn. Represent. (ICLR)</i>, 2020.",
+    "url": "https://arxiv.org/abs/1912.02781"
+  },
+  {
+    "number": 11,
+    "entry_html": "M. Willbo, A. Pirinen, J. Martinsson, E. Listo Zec, O. Mogren, and M. Nilsson, \"Impacts of Color and Texture Distortions on Earth Observation Data in Deep Learning,\" <i>arXiv preprint <link href=\"https://arxiv.org/abs/2403.04385\" color=\"#245f82\">arXiv:2403.04385</link></i>, 2024.",
+    "url": "https://arxiv.org/abs/2403.04385"
+  },
+  {
+    "number": 12,
+    "entry_html": "R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann, \"Shortcut learning in deep neural networks,\" <i>Nature Mach. Intell.</i>, vol. 2, no. 11, pp. 665-673, 2020.",
+    "url": "https://doi.org/10.1038/s42256-020-00257-z"
+  },
+  {
+    "number": 13,
+    "entry_html": "M. Neumann, A. S. Pinto, X. Zhai, and N. Houlsby, \"In-domain representation learning for remote sensing,\" <i>arXiv preprint <link href=\"https://arxiv.org/abs/1911.06721\" color=\"#245f82\">arXiv:1911.06721</link></i>, 2019.",
+    "url": "https://arxiv.org/abs/1911.06721"
+  },
+  {
+    "number": 14,
+    "entry_html": "L. Risser, A. Picard, L. Hervier, and J.-M. Loubes, \"A survey of Identification and mitigation of Machine Learning algorithmic biases in Image Analysis,\" <i>arXiv preprint <link href=\"https://arxiv.org/abs/2210.04491\" color=\"#245f82\">arXiv:2210.04491</link></i>, 2022.",
+    "url": "https://arxiv.org/abs/2210.04491"
+  },
+  {
+    "number": 15,
+    "entry_html": "University of Michigan, \"U-M Guidance for Students,\" <i>U-M Generative AI</i>. Accessed Nov. 23, 2026.",
+    "url": "https://genai.umich.edu/resources/students"
+  }
+]

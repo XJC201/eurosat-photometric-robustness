@@ -1,0 +1,10 @@
+{
+  "n_test": 5400,
+  "id_overlap_with_train_val": 0,
+  "pixel_overlap_with_train_val": 0,
+  "pixel_duplicates_within_test": 0,
+  "n_dropped": 0,
+  "rule": "drop exact image_id or decoded-pixel duplicates of train/validation, and repeated pixels within test (keep first)",
+  "dropped_image_ids": [],
+  "note": "exact matches only; near-duplicates and spatial dependence are not excluded"
+}

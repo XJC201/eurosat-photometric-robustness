@@ -1,0 +1,16 @@
+data/
+tmp/
+__pycache__/
+.DS_Store
+analysis/final/smoke*
+deliverables/
+output/
+final_report_handoff/
+*.command
+report/main.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+# Formal prediction archives are small and retained for offline reproduction.
+# Add an exact path here if a future archive exceeds 50 MiB.

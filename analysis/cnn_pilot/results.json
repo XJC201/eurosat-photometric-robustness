@@ -1,0 +1,155 @@
+{
+  "device": "CPU",
+  "cpu_model": "Apple M5",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpu_count": 10,
+  "torch_version": "2.15.0",
+  "threads": 4,
+  "mps_available": false,
+  "model": "timm/resnet18.tv_in1k",
+  "model_revision": "bbd144b3e5565108aad885f145491d11bc6ce807",
+  "weights_sha256": "19b09237bf0e4694f5807b91b082bd026d9c932ae21174b39583b6aaf2c80901",
+  "strict_pretrained_load": true,
+  "n_train": 2000,
+  "n_validation": 1000,
+  "subset_seed_train": 507,
+  "subset_seed_validation": 508,
+  "train_per_class": 200,
+  "validation_per_class": 100,
+  "test_images_loaded": false,
+  "batch_size": 32,
+  "input_size": [
+    224,
+    224
+  ],
+  "benchmark": [
+    {
+      "regime": "partial",
+      "steps": 3,
+      "batch_size": 32,
+      "mean_step_seconds": 0.586137777660042,
+      "peak_process_rss_gib": 1.4289093017578125,
+      "trainable_parameters": 8398858
+    },
+    {
+      "regime": "full",
+      "steps": 3,
+      "batch_size": 32,
+      "mean_step_seconds": 1.0933296666868653,
+      "peak_process_rss_gib": 1.7363739013671875,
+      "trainable_parameters": 11181642
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_seconds": 70.14560054207686,
+      "validation_seconds": 14.676159915979952,
+      "peak_process_rss_gib": 2.1461334228515625,
+      "train_loss": 0.6737787303924561,
+      "accuracy": 0.938,
+      "macro_f1": 0.9378761807616028
+    },
+    {
+      "epoch": 2,
+      "train_seconds": 71.16873891605064,
+      "validation_seconds": 14.924570499919355,
+      "peak_process_rss_gib": 2.2459716796875,
+      "train_loss": 0.13299428766965865,
+      "accuracy": 0.94,
+      "macro_f1": 0.9397191734627365
+    }
+  ],
+  "pilot_conditions": [
+    {
+      "condition": "clean",
+      "factor": 1.0,
+      "seconds": 15.008191083092242,
+      "accuracy": 0.94,
+      "macro_f1": 0.9397191734627365
+    },
+    {
+      "condition": "brightness",
+      "factor": 0.5,
+      "seconds": 15.050768083077855,
+      "accuracy": 0.315,
+      "macro_f1": 0.2771293136344305
+    },
+    {
+      "condition": "brightness",
+      "factor": 0.75,
+      "seconds": 15.198176832986064,
+      "accuracy": 0.825,
+      "macro_f1": 0.826915380193381
+    },
+    {
+      "condition": "brightness",
+      "factor": 1.25,
+      "seconds": 15.39986108301673,
+      "accuracy": 0.939,
+      "macro_f1": 0.9387687547621173
+    },
+    {
+      "condition": "brightness",
+      "factor": 1.5,
+      "seconds": 15.519338999991305,
+      "accuracy": 0.892,
+      "macro_f1": 0.8904567477865409
+    },
+    {
+      "condition": "saturation",
+      "factor": 0.0,
+      "seconds": 15.480142874992453,
+      "accuracy": 0.467,
+      "macro_f1": 0.4582892689028535
+    },
+    {
+      "condition": "saturation",
+      "factor": 0.5,
+      "seconds": 15.633108332986012,
+      "accuracy": 0.718,
+      "macro_f1": 0.7360978336917687
+    },
+    {
+      "condition": "saturation",
+      "factor": 1.5,
+      "seconds": 15.845771417021751,
+      "accuracy": 0.938,
+      "macro_f1": 0.9378674593282843
+    },
+    {
+      "condition": "saturation",
+      "factor": 2.0,
+      "seconds": 15.682813707971945,
+      "accuracy": 0.901,
+      "macro_f1": 0.8995454352523407
+    }
+  ],
+  "regime": "full",
+  "selected_epoch": 2,
+  "clipping_full_validation": [
+    {
+      "brightness": 1.25,
+      "raw_over_range_channel_fraction": 0.021146270375192903,
+      "original_255_channel_fraction": 0.00405517578125,
+      "newly_over_range_channel_fraction": 0.017091094593942903,
+      "split": "validation",
+      "n_images": 5400
+    },
+    {
+      "brightness": 1.5,
+      "raw_over_range_channel_fraction": 0.052432303722993824,
+      "original_255_channel_fraction": 0.00405517578125,
+      "newly_over_range_channel_fraction": 0.04837712794174383,
+      "split": "validation",
+      "n_images": 5400
+    }
+  ],
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "cpu_model_verification": "sysctl -n machdep.cpu.brand_string, executed on 2026-11-23"
+}

@@ -1,0 +1,32 @@
+{
+  "year": 2026,
+  "release": "2026-11-10",
+  "proposal_deadline_local": "2026-11-24 23:59",
+  "final_deadline": "2026-12-10",
+  "total_budget_hours": 42,
+  "stage_hours": [
+    14,
+    11,
+    9,
+    8
+  ],
+  "stage_dates": [
+    [
+      "2026-11-10",
+      "2026-11-24"
+    ],
+    [
+      "2026-11-25",
+      "2026-12-01"
+    ],
+    [
+      "2026-12-02",
+      "2026-12-06"
+    ],
+    [
+      "2026-12-07",
+      "2026-12-10"
+    ]
+  ],
+  "submission_status": "not asserted; completed refers to SG1-SG2 preparation"
+}
