@@ -56,7 +56,7 @@ analysis/
   final/runs/               six training records and epoch/sample-order hashes
   final/validation/, final/test/         saved tables, figures and summaries
   final/predictions_*.csv.gz             formal per-image predictions
-verification/               reproducibility, compilation and delivery checks
+verification/               source record for the Fig. 1 training-image examples
 report/                     IEEE PDF, LaTeX/class files, figures and provenance
 ```
 
@@ -81,7 +81,7 @@ python scripts/analyze.py --split validation
 python scripts/build_final_report.py
 ```
 
-The report builder checks group summaries, protocol/frozen checkpoint records, and paired sample-order hashes. `report/number_provenance.json` records the generated numbers' sources, aggregation, precision, and source hashes. `verification/final_report_checks.json` records an additional comparison of saved predictions with reported metrics.
+The report builder checks group summaries, protocol/frozen checkpoint records, and paired sample-order hashes. `report/number_provenance.json` records the generated numbers' sources, aggregation, precision, and source hashes.
 
 ## Build the report PDF
 
